@@ -1,11 +1,12 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { readFileSync } from 'node:fs'
+import { createHash } from 'node:crypto'
+import { existsSync, readFileSync } from 'node:fs'
 import { spawnSync } from 'node:child_process'
 import { createContext, runInContext } from 'node:vm'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { buildClientSource, LANGUAGES, loadTranslations } from '../scripts/build-client.mjs'
+import { buildClientSource, LANGUAGES, loadFonts, loadTranslations } from '../scripts/build-client.mjs'
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const CLIENT = join(ROOT, 'lib', 'client.js')
@@ -13,7 +14,29 @@ const SCRIPT = join(ROOT, 'scripts', 'build-client.mjs')
 
 function loadClient() {
   let definition
-  const document = { documentElement: { dir: '', lang: '' } }
+  const headChildren = []
+  const document = {
+    documentElement: { dir: '', lang: '' },
+    head: {
+      children: headChildren,
+      appendChild(node) {
+        headChildren.push(node)
+        return node
+      },
+    },
+    createElement(tag) {
+      const element = {
+        tagName: String(tag).toUpperCase(),
+        id: '',
+        textContent: '',
+        remove() {
+          const index = headChildren.indexOf(element)
+          if (index >= 0) headChildren.splice(index, 1)
+        },
+      }
+      return element
+    },
+  }
   const warnings = []
   const timers = new Map()
   let nextTimerId = 1
@@ -47,7 +70,7 @@ function loadClient() {
   assert.equal(definition.id, 'dsh-india-locales')
   const required = []
   const exports = definition.factory(id => { required.push(id); throw new Error(`unexpected require ${id}`) })
-  return { exports, definition, document, warnings, required, timers, flushTimers }
+  return { exports, definition, document, headChildren, warnings, required, timers, flushTimers }
 }
 
 class FakeLocale {
@@ -121,6 +144,59 @@ test('lib/client.js is generated from the committed translation files', () => {
   const check = spawnSync(process.execPath, [SCRIPT, '--check'], { encoding: 'utf8' })
   assert.equal(check.status, 0, check.stderr)
   assert.match(check.stdout, /up to date/u)
+})
+
+test('bundled script webfonts match their content revisions and package exports', () => {
+  const fonts = loadFonts()
+  assert.deepEqual(Object.keys(fonts), ['hi', 'bn', 'ur', 'ta', 'te'])
+  for (const [language, font] of Object.entries(fonts)) {
+    assert.equal(font.family, 'dsh-india-indic')
+    assert.equal(font.weight, '400 700')
+    assert.match(font.url, /^plugins\/dsh-india-locales\/assets\/fonts\/noto-sans-[a-z]+-[0-9a-f]{12}\.woff2$/u)
+    assert.match(font.unicodeRange, /^U\+[0-9A-F,-]+(?:, U\+[0-9A-F,-]+)*$/u)
+    const file = join(ROOT, 'lib', 'assets', 'fonts', font.file)
+    assert.ok(existsSync(file), `${language} font asset is missing`)
+    const revision = /-([0-9a-f]{12})\.woff2$/u.exec(font.file)?.[1]
+    assert.ok(revision)
+    assert.equal(createHash('sha1').update(readFileSync(file)).digest('hex').slice(0, 12), revision)
+  }
+  const pkg = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8'))
+  assert.equal(pkg.exports['./assets/*'], './lib/assets/*')
+  assert.ok(pkg.files.includes('lib'), 'the npm package must include lib/assets')
+  assert.ok(pkg.files.includes('LICENSES'), 'the npm package must include the OFL notices')
+  for (const entry of ['LICENSES', 'THIRD_PARTY_NOTICES.md']) {
+    assert.ok(existsSync(join(ROOT, entry)), entry)
+  }
+  assert.match(readFileSync(join(ROOT, 'THIRD_PARTY_NOTICES.md'), 'utf8'), /Noto Sans Tamil[\s\S]*Open Font License 1\.1/u)
+})
+
+test('bundled script webfonts are declared on demand and removed on disposal', () => {
+  const { exports, headChildren } = loadClient()
+  const locale = new FakeLocale()
+  const { ctx, dispose } = fakeContext(locale)
+  exports.apply(ctx)
+
+  assert.equal(headChildren.length, 1)
+  const style = headChildren[0]
+  assert.equal(style.tagName, 'STYLE')
+  assert.equal(style.id, 'dsh-india-locales-fonts')
+  const css = style.textContent
+  assert.equal((css.match(/@font-face\{/gu) ?? []).length, 5)
+  for (const file of ['noto-sans-devanagari', 'noto-sans-bengali', 'noto-sans-arabic', 'noto-sans-tamil', 'noto-sans-telugu']) {
+    assert.match(css, new RegExp(`url\\("plugins/dsh-india-locales/assets/fonts/${file}-[0-9a-f]{12}\\.woff2"\\) format\\("woff2"\\)`, 'u'))
+  }
+  assert.match(css, /font-family:"dsh-india-indic";src:url\("plugins/u)
+  assert.match(css, /font-display:swap;unicode-range:U\+0900-097F/u)
+  assert.match(css, /html body\{--dsw-font-family:"dsh-india-indic", var\(--dsh-font-family-text/u)
+  assert.match(css, /--ds-font-family-code:"dsh-india-indic", var\(--dsh-font-family-code/u)
+  // The CSS is static and applies at every locale; unicode-range decides
+  // which face the browser actually fetches.
+  locale.switchTo('ta')
+  assert.equal(headChildren.length, 1)
+  assert.equal(headChildren[0].textContent, css)
+
+  dispose()
+  assert.equal(headChildren.length, 0)
 })
 
 test('dictionary sources validate and keep expected coverage', () => {

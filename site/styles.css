@@ -1,3 +1,48 @@
+
+/* Bundled OFL script webfonts (Noto Sans, Google Fonts v33/v31/v30 subsets).
+   unicode-range keeps each face from downloading until the page renders a
+   character in that script, so Latin-only pages fetch no font. */
+@font-face {
+  font-family: "dsh-india-indic";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("fonts/noto-sans-devanagari-186904a26f2c.woff2") format("woff2");
+  unicode-range: U+0900-097F, U+1CD0-1CF4, U+1CF7-1CF9, U+200C-200D, U+20F0, U+25CC, U+A830-A839, U+A8E0-A8FF;
+}
+@font-face {
+  font-family: "dsh-india-indic";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("fonts/noto-sans-bengali-dceb7f811c1e.woff2") format("woff2");
+  unicode-range: U+0951-0952, U+0964-0965, U+0980-09FE, U+1CD0, U+1CD2, U+1CD5-1CD6, U+1CD8, U+1CE1, U+1CEA, U+1CED, U+1CF2, U+1CF5-1CF7, U+200C-200D, U+25CC, U+A8F1;
+}
+@font-face {
+  font-family: "dsh-india-indic";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("fonts/noto-sans-arabic-acc502ef4bbc.woff2") format("woff2");
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
+}
+@font-face {
+  font-family: "dsh-india-indic";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("fonts/noto-sans-tamil-1ef02ddc9dcd.woff2") format("woff2");
+  unicode-range: U+0964-0965, U+0B82-0BFA, U+200C-200D, U+25CC;
+}
+@font-face {
+  font-family: "dsh-india-indic";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("fonts/noto-sans-telugu-b430843a45e8.woff2") format("woff2");
+  unicode-range: U+0951-0952, U+0964-0965, U+0B83, U+0C00-0C7F, U+1CD5-1CD6, U+1CD8, U+1CDA, U+1CF2, U+200C-200D, U+25CC;
+}
+
 :root {
   color-scheme: light dark;
   --paper: #fbf8f3;
@@ -13,7 +58,7 @@
   --warm-soft: #fbeee0;
   --radius: 14px;
   --shadow: 0 1px 2px rgba(28, 36, 48, 0.06), 0 8px 24px rgba(28, 36, 48, 0.05);
-  font-family: system-ui, -apple-system, "Segoe UI", "Noto Sans", "Noto Sans Devanagari", sans-serif;
+  font-family: "dsh-india-indic", system-ui, -apple-system, "Segoe UI", "Noto Sans", "Noto Sans Devanagari", sans-serif;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -190,7 +235,7 @@ h3 { margin: 0; font-size: 1.1rem; }
   background: var(--surface-2);
   border: 1px solid var(--line);
   border-radius: 9px;
-  font-family: ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  font-family: "dsh-india-indic", ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace;
   font-size: 0.85rem;
   overflow-wrap: anywhere;
 }
@@ -450,7 +495,7 @@ h3 { margin: 0; font-size: 1.1rem; }
   background: var(--surface-2);
   border: 1px solid var(--line);
   border-radius: 9px;
-  font-family: ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  font-family: "dsh-india-indic", ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace;
   font-size: 0.82rem;
   overflow-x: auto;
   white-space: pre-wrap;

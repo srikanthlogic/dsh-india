@@ -7,6 +7,7 @@
  * skips any locale or namespace already owned by another installed locale
  * pack, and synchronizes <html dir> for right-to-left languages.
  */
+import { createHash } from 'node:crypto'
 import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -15,6 +16,39 @@ const HERE = dirname(fileURLToPath(import.meta.url))
 const ROOT = resolve(HERE, '..')
 const TRANSLATION_DIR = join(ROOT, 'translations')
 const CLIENT_FILE = join(ROOT, 'lib', 'client.js')
+const FONT_DIR = join(ROOT, 'lib', 'assets', 'fonts')
+
+// Bundled OFL script fonts (Noto Sans by Google). A face carries the exact
+// script subset from Google Fonts; unicode-range makes the browser fetch it
+// only when a rendered character belongs to that script.
+export const FONT_FAMILY = 'dsh-india-indic'
+const FONT_SCRIPTS = [
+  {
+    language: 'hi',
+    base: 'noto-sans-devanagari',
+    unicodeRange: 'U+0900-097F, U+1CD0-1CF4, U+1CF7-1CF9, U+200C-200D, U+20F0, U+25CC, U+A830-A839, U+A8E0-A8FF',
+  },
+  {
+    language: 'bn',
+    base: 'noto-sans-bengali',
+    unicodeRange: 'U+0951-0952, U+0964-0965, U+0980-09FE, U+1CD0, U+1CD2, U+1CD5-1CD6, U+1CD8, U+1CE1, U+1CEA, U+1CED, U+1CF2, U+1CF5-1CF7, U+200C-200D, U+25CC, U+A8F1',
+  },
+  {
+    language: 'ur',
+    base: 'noto-sans-arabic',
+    unicodeRange: 'U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC',
+  },
+  {
+    language: 'ta',
+    base: 'noto-sans-tamil',
+    unicodeRange: 'U+0964-0965, U+0B82-0BFA, U+200C-200D, U+25CC',
+  },
+  {
+    language: 'te',
+    base: 'noto-sans-telugu',
+    unicodeRange: 'U+0951-0952, U+0964-0965, U+0B83, U+0C00-0C7F, U+1CD5-1CD6, U+1CD8, U+1CDA, U+1CF2, U+200C-200D, U+25CC',
+  },
+]
 
 // Language picker order: Hindi first, then other Indic languages as their
 // dictionaries become available. Labels are written in the language itself.
@@ -85,9 +119,60 @@ export function loadTranslations() {
   return { data, counts }
 }
 
+/**
+ * Load the bundled script fonts. Each file is named
+ * `<base>-<sha1 prefix of 12 hex>.woff2`; the name's revision must match the
+ * bytes, and the set must cover exactly the declared scripts.
+ * @returns {{ [language: string]: { family: string, file: string, url: string, weight: string, unicodeRange: string } }}
+ */
+export function loadFonts() {
+  if (!existsSync(FONT_DIR)) throw new Error('lib/assets/fonts: font asset directory is missing')
+  const present = readdirSync(FONT_DIR)
+  const fonts = {}
+  const used = new Set()
+  for (const script of FONT_SCRIPTS) {
+    const prefix = `${script.base}-`
+    const matches = present.filter(name => name.startsWith(prefix) && name.endsWith('.woff2'))
+    if (matches.length !== 1) {
+      throw new Error(`lib/assets/fonts: expected one ${script.base}-<revision>.woff2, found ${matches.length}`)
+    }
+    const file = matches[0]
+    const revision = file.slice(prefix.length, -'.woff2'.length)
+    if (!/^[0-9a-f]{12}$/u.test(revision)) {
+      throw new Error(`lib/assets/fonts/${file}: expected a 12-hex content revision before .woff2`)
+    }
+    const bytes = readFileSync(join(FONT_DIR, file))
+    if (createHash('sha1').update(bytes).digest('hex').slice(0, 12) !== revision) {
+      throw new Error(`lib/assets/fonts/${file}: revision does not match the file bytes`)
+    }
+    used.add(file)
+    fonts[script.language] = {
+      family: FONT_FAMILY,
+      file,
+      url: `plugins/dsh-india-locales/assets/fonts/${file}`,
+      weight: '400 700',
+      unicodeRange: script.unicodeRange,
+    }
+  }
+  const extra = present.filter(name => name.endsWith('.woff2') && !used.has(name))
+  if (extra.length > 0) throw new Error(`lib/assets/fonts: unexpected font asset ${extra.join(', ')}`)
+  return fonts
+}
+
+/** CSS that declares the bundled fonts and adds them to the theme font stacks. */
+export function fontsStylesheet(fonts = loadFonts()) {
+  const faces = Object.values(fonts).map(font =>
+    `@font-face{font-family:"${font.family}";src:url("${font.url}") format("woff2");font-weight:${font.weight};font-style:normal;font-display:swap;unicode-range:${font.unicodeRange};}`,
+  ).join('')
+  // Same tokens the DSH theme puts on body, with this family placed first.
+  // Latin text skips it; Indic glyphs not supplied by the user's font use it.
+  return `${faces}html body{--dsw-font-family:"${FONT_FAMILY}", var(--dsh-font-family-text, var(--dsh-font-family-text-default)), var(--dsh-font-family-text-default);--ds-font-family-code:"${FONT_FAMILY}", var(--dsh-font-family-code, var(--dsh-font-family-code-default)), var(--dsh-font-family-code-default);}`
+}
+
 /** Build the complete browser bundle source string. */
 export function buildClientSource() {
   const { data, counts } = loadTranslations()
+  const fonts = loadFonts()
   const languages = LANGUAGES.map(({ id, label }) => ({ id, label }))
   const rtl = [...new Set([...EXTRA_RTL_LOCALES, ...LANGUAGES.filter(language => language.rtl).map(language => language.id)])].sort()
   const source = `/* Generated by scripts/build-client.mjs from translations/. Do not edit by hand. */
@@ -103,6 +188,7 @@ window.__ModuleLoader__.load({
     const LANGUAGES = ${JSON.stringify(languages)};
     const RTL_LANGUAGES = new Set(${JSON.stringify(rtl)});
     const DICTIONARIES = ${JSON.stringify(data)};
+    const FONTS_CSS = ${JSON.stringify(fontsStylesheet(fonts))};
 
     function errorText(error) {
       return error instanceof Error ? error.message : String(error);
@@ -201,6 +287,20 @@ window.__ModuleLoader__.load({
           if (root.dir !== previous) root.dir = previous;
         };
       }, "dsh-india-locales: text direction");
+
+      // Declare the bundled script faces once. unicode-range means a face is
+      // fetched only when a rendered character needs that script, so Latin-only
+      // screens download no font and the user's theme font stays in use for Latin.
+      ctx.effect(() => {
+        if (typeof document === "undefined" || !document.head || typeof document.createElement !== "function") return () => {};
+        const style = document.createElement("style");
+        style.id = "dsh-india-locales-fonts";
+        style.textContent = FONTS_CSS;
+        document.head.appendChild(style);
+        return () => {
+          if (typeof style.remove === "function") style.remove();
+        };
+      }, "dsh-india-locales: webfonts");
     }
 
     module.exports = { name, inject, apply };
@@ -208,7 +308,7 @@ window.__ModuleLoader__.load({
   },
 });
 `
-  return { source, counts, languages }
+  return { source, counts, languages, fonts }
 }
 
 function summary(counts, languages) {
@@ -221,7 +321,8 @@ function summary(counts, languages) {
 
 function main() {
   const check = process.argv.includes('--check')
-  const { source, counts, languages } = buildClientSource()
+  const { source, counts, languages, fonts } = buildClientSource()
+  const fontSummary = `fonts=${Object.keys(fonts).length}`
   if (check) {
     if (!existsSync(CLIENT_FILE)) {
       console.error('lib/client.js is missing; run "node scripts/build-client.mjs"')
@@ -233,11 +334,11 @@ function main() {
       process.exitCode = 1
       return
     }
-    console.log(`lib/client.js is up to date (${summary(counts, languages)})`)
+    console.log(`lib/client.js is up to date (${summary(counts, languages)}; ${fontSummary})`)
     return
   }
   writeFileSync(CLIENT_FILE, source)
-  console.log(`Wrote lib/client.js (${summary(counts, languages)})`)
+  console.log(`Wrote lib/client.js (${summary(counts, languages)}; ${fontSummary})`)
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) main()

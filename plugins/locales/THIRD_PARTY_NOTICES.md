@@ -18,6 +18,18 @@ This package includes the following third-party material. The dsh-india project'
 - License: MIT (full text in `LICENSES/deepseek-harness-MIT.txt`)
 - The English source strings are not redistributed as a dictionary in this package; only the derived Tamil/Telugu translations and their message keys are shipped.
 
+## Noto script webfonts (OFL 1.1)
+
+The plugin bundles five script-subset WOFF2 faces exported by Google Fonts from the Noto project, loaded on demand by `unicode-range` (files under `lib/assets/fonts/`):
+
+- **Noto Sans Devanagari** — Copyright 2022 The Noto Project Authors (https://github.com/notofonts/devanagari); `LICENSES/noto-sans-devanagari-OFL.txt`
+- **Noto Sans Bengali** — Copyright 2022 The Noto Project Authors (https://github.com/notofonts/bengali); `LICENSES/noto-sans-bengali-OFL.txt`
+- **Noto Sans Arabic** (for Urdu) — Copyright 2022 The Noto Project Authors (https://github.com/notofonts/arabic); `LICENSES/noto-sans-arabic-OFL.txt`
+- **Noto Sans Tamil** — Copyright 2022 The Noto Project Authors (https://github.com/notofonts/tamil); `LICENSES/noto-sans-tamil-OFL.txt`
+- **Noto Sans Telugu** — Copyright 2022 The Noto Project Authors (https://github.com/notofonts/telugu); `LICENSES/noto-sans-telugu-OFL.txt`
+
+The files are unmodified Google Fonts `v33`/`v31`/`v30` script subsets (weights 400–700, woff2), fetched from fonts.gstatic.com and renamed with a content revision for the DSH package-asset route. They are licensed under the SIL Open Font License 1.1; each license text is in `LICENSES/`. The font family names are unchanged. Source index: https://fonts.google.com/noto
+
 ## No other third-party content
 
 The plugin icon, package manifest, host no-op module, client generator, browser registration module, tests, and documentation are original to the dsh-india repository.

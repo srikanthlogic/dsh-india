@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { createHash } from 'node:crypto'
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
@@ -10,6 +11,9 @@ import {
   renderPluginPage,
   validatePagesConfig,
 } from '../build-site.mjs'
+import { loadFonts } from '../../plugins/locales/scripts/build-client.mjs'
+
+const REPO_ROOT = join(import.meta.dirname, '..', '..')
 
 function validPage(overrides = {}) {
   return {
@@ -336,4 +340,38 @@ test('buildSite requires built catalog data and complete page coverage before wr
   } finally {
     rmSync(root, { recursive: true, force: true })
   }
+})
+
+test('site styles declare the bundled OFL script webfonts on demand', () => {
+  const css = readFileSync(join(REPO_ROOT, 'site', 'styles.css'), 'utf8')
+  const faces = [...css.matchAll(/@font-face\s*\{([\s\S]*?)\}/gu)].map(match => match[1])
+  assert.equal(faces.length, 5)
+  const pluginFonts = new Map(Object.values(loadFonts()).map(font => [font.file, font]))
+  const seen = new Set()
+  for (const face of faces) {
+    assert.match(face, /font-family:\s*"dsh-india-indic"/u)
+    assert.match(face, /font-style:\s*normal/u)
+    assert.match(face, /font-weight:\s*400 700/u)
+    assert.match(face, /font-display:\s*swap/u)
+    const file = /url\("fonts\/([^"]+)"\)/u.exec(face)?.[1]
+    assert.ok(file, 'face must point at site/fonts/')
+    assert.equal(seen.has(file), false, `duplicate face for ${file}`)
+    seen.add(file)
+    const bundled = readFileSync(join(REPO_ROOT, 'site', 'fonts', file))
+    const revision = /-([0-9a-f]{12})\.woff2$/u.exec(file)?.[1]
+    assert.ok(revision)
+    assert.equal(createHash('sha1').update(bundled).digest('hex').slice(0, 12), revision)
+    const pluginFont = pluginFonts.get(file)
+    assert.ok(pluginFont, `${file} must match a font bundled by the locales plugin`)
+    assert.ok(bundled.equals(readFileSync(join(REPO_ROOT, 'plugins', 'locales', 'lib', 'assets', 'fonts', file))))
+    const range = /unicode-range:\s*([^;]+);/u.exec(face)?.[1]
+    assert.equal(range, pluginFont.unicodeRange, `unicode-range for ${file} must match the plugin`)
+    const base = file.replace(/-[0-9a-f]{12}\.woff2$/u, '')
+    assert.ok(existsSync(join(REPO_ROOT, 'site', 'fonts', 'licenses', `${base}-OFL.txt`)), `OFL license for ${file}`)
+  }
+  assert.equal(seen.size, 5)
+  assert.ok(existsSync(join(REPO_ROOT, 'site', 'fonts', 'README.md')))
+  assert.match(css, /:root \{[\s\S]*?font-family: "dsh-india-indic", system-ui/u)
+  assert.match(css, /\.copy-row code \{[^}]*font-family: "dsh-india-indic", ui-monospace/u)
+  assert.match(css, /\.example-cmd \{[^}]*font-family: "dsh-india-indic", ui-monospace/u)
 })
