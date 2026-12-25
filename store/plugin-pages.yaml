@@ -194,10 +194,11 @@ pages:
   - plugin: dsh-india-locales
     slug: locales
     license: MIT
-    lede: "Adds Hindi, Bengali, Urdu, Tamil and Telugu to the DeepSeek Harness Web UI language picker with bundled offline dictionaries and RTL direction for Urdu."
+    lede: "Adds Hindi, Bengali, Urdu, Tamil and Telugu to the DeepSeek Harness Web UI language picker with bundled offline dictionaries, RTL direction for Urdu, and on-demand OFL script webfonts so these scripts render even without system Indic fonts."
     helps:
       - "Broad Hindi, Bengali and Urdu dictionaries (90 namespaces, 5,626 entries each; adapted from MIT dsh-locale-pack 0.11.2) with English fallback for missing keys."
       - "Initial Tamil and Telugu core translations (9 namespaces, 150 keys each) so core screens are readable in those languages."
+      - "Bundles Noto script webfonts (Devanagari, Bengali, Arabic, Tamil, Telugu) declared with `unicode-range`; Latin text keeps your theme font, and a face downloads only when its glyphs are rendered."
       - "Sets `<html dir=\"rtl\">` for Urdu (and common RTL locale ids) and restores left-to-right for other languages."
       - "Stays graceful beside other locale packs: if another pack already registered a language id, it warns and skips that language instead of breaking activation."
     useCases:
@@ -207,21 +208,26 @@ pages:
         text: "Offer Bengali and Urdu in the language picker, with right-to-left page direction when Urdu is active."
       - title: "Early Tamil and Telugu support"
         text: "Show the core screens in Tamil or Telugu while broader dictionaries are still being translated; missing keys fall back to English."
+      - title: "Machines without Indic fonts"
+        text: "Read the UI on minimal Linux or container desktops where only Latin and CJK fonts are installed; the bundled webfonts supply the missing script glyphs."
       - title: "Private and offline setups"
-        text: "Dictionaries ship inside the browser bundle, so language choice makes no network request."
+        text: "Dictionaries and fonts ship in the plugin package and are served by the local DSH Host, so no external network service is needed."
     examples:
       - title: "Install and pick a language"
         command: 'dsh plugin --profile web add "<pinned spec from the catalog>"'
         text: "Restart the host, then open Settings → General → Language and pick हिन्दी, বাংলা, اردو, தமிழ் or తెలుగు."
+      - title: "Tamil and Telugu rendering"
+        text: "After switching to தமிழ் or తెలుగు the UI renders with the bundled Noto faces (where this machine originally showed missing-glyph boxes); the browser fetches only faces for scripts present on screen."
       - title: "Urdu direction"
         text: "Choosing اردو sets the page to right-to-left; choosing another language restores left-to-right."
       - title: "Coexistence with other packs"
         text: "If dsh-locale-pack or @mimateinn/dsh-i18n already registered a language id, this plugin skips that language and keeps working for the rest."
     limits:
-      - "Translations (including the upstream Hindi/Bengali/Urdu dictionaries) have not been reviewed by native speakers for this store; Tamil and Telugu are initial core coverage only."
+      - "Translations (including the upstream Hindi/Bengali/Urdu dictionaries) have not been reviewed by native speakers for this store; Tamil and Telugu are initial core coverage only, and full RTL layout still needs review."
       - "Coverage is uneven: Hindi/Bengali/Urdu match 5,097 keys of the installed DSH 0.4.0-alpha.1 English baseline; missing, renamed or new keys fall back to English."
       - "Use one locale pack per language: DSH allows one owner per language id and namespace, so overlapping packs may skip languages depending on load order."
-      - "Verified by unit tests and isolated install/boot; rendered language switching, RTL layout and browser interaction were not exercised here."
+      - "The five webfonts cover their script blocks only; Latin text keeps your theme font, while emoji, CJK and other symbols still come from system fonts."
+      - "Browser-verified 2026-12-25 in isolated DSH 0.4.0-alpha.1 profiles: the picker listed all five languages, switching applied dictionaries and `<html lang>`, Urdu set RTL, and Tamil/Telugu rendered with faces loaded from the package-asset route. Translation quality still needs native review."
 
   - plugin: dsh-india-aiwatchdog
     slug: aiwatchdog

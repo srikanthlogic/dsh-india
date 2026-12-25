@@ -38,10 +38,10 @@ dsh plugin --profile web add "git+https://github.com/srikanthlogic/dsh-india.git
 | `dsh-india-pincode` | PIN code → state/district(s), PIN codes by state/district, states/districts list, offline from a bundled India Post snapshot (GODL-India data). | None |
 | `dsh-india-upi` | Build and parse `upi://pay` deep links and QR payloads; format only, no payment initiation or PIN handling. | None |
 | `dsh-india-translit` | Transliterate across Indian scripts and romanization schemes (WASM engine), and normalize Indic/Urdu digits to ASCII. | None |
-| `dsh-india-locales` | Adds Hindi, Bengali, Urdu, Tamil and Telugu to the Web UI language picker: broad 5,626-entry Hindi/Bengali/Urdu dictionaries (adapted from MIT `dsh-locale-pack`; 5,097 keys match DSH 0.4.0-alpha.1) plus initial core Tamil/Telugu translations, with English fallback and RTL direction for Urdu. | None |
+| `dsh-india-locales` | Adds Hindi, Bengali, Urdu, Tamil and Telugu to the Web UI language picker: broad 5,626-entry Hindi/Bengali/Urdu dictionaries (adapted from MIT `dsh-locale-pack`; 5,097 keys match DSH 0.4.0-alpha.1), initial core Tamil/Telugu translations, English fallback, RTL direction for Urdu, and bundled OFL script webfonts loaded on demand so these scripts render on systems without Indic fonts. | None |
 | `dsh-india-aiwatchdog` | Read-only tools for [AI Watchdogs India](https://aiwatchdogs.in): public audit projects, task queues, findings, contributor leaderboards, live swarm telemetry, retraction ledger and Markdown pages over its public read-only API. Unofficial; no credentials and no writes. | `aiwatchdogs.in` public read-only API |
 
-`dsh-india-locales` bundles Hindi, Bengali and Urdu dictionaries adapted from MIT-licensed `dsh-locale-pack` 0.11.2 (attribution in [its notices](plugins/locales/THIRD_PARTY_NOTICES.md)); its Tamil/Telugu core translations are original to this repository and not native-reviewed. It is a browser UI plugin: module behavior is unit-tested and install/boot was checked, but rendered language switching remains unverified. The other 17 Scheduled Languages of India are planned as dictionaries become available.
+`dsh-india-locales` bundles Hindi, Bengali and Urdu dictionaries adapted from MIT-licensed `dsh-locale-pack` 0.11.2 (attribution in [its notices](plugins/locales/THIRD_PARTY_NOTICES.md)); its Tamil/Telugu core translations are original to this repository and not native-reviewed. It is a browser UI plugin: module behavior is unit-tested, install/boot was checked, and rendered language switching was verified in a real browser on 2026-12-25 (Hindi, Urdu RTL, Tamil and Telugu, with bundled OFL script webfonts; see [Deployment](#deployment-github-pages)). Native-speaker review of the translations and a fuller RTL layout review remain pending. The other 17 Scheduled Languages of India are planned as dictionaries become available.
 
 `dsh-india-aiwatchdog` exposes nine read-only DSH tools over the public unauthenticated API and Markdown pages of AI Watchdogs India (`aiwatchdogs.in`), an open MIT civic-audit project on Indian public spending. It is unofficial and not affiliated with that project; it never joins the swarm, submits tasks or files RTIs. Findings are audit leads, not accusations: verify the cited official sources. It was installed from its published git-pinned spec in an isolated DSH 0.4.0-alpha.1 profile and booted cleanly; its tools were exercised against the live API with schema validation, but not end-to-end inside a DSH agent session.
 
@@ -80,7 +80,9 @@ tooling/               index builder, validator, static site builder
 tooling/aggregate.mjs  catalog/npm aggregation scanner (never edits plugins.yaml)
 tooling/build-site.mjs  copies site/, validates plugin pages, renders dist/plugins/<slug>/ + manifest
 plugins/<id>/          original DSH plugin packages (workspace members)
+plugins/locales/lib/assets/fonts/  bundled OFL Noto script webfonts (served by the plugin's asset route)
 site/                  static catalog template (HTML/CSS/JS, no external assets)
+site/fonts/            bundled OFL Noto script webfonts + licenses declared in site/styles.css
 dist/                  generated site + index.json + icons (gitignored build output)
 .github/workflows/     GitHub Pages build and deploy
 ```
@@ -110,7 +112,8 @@ Before building the index, commit changes to `plugins/`: original versions are p
 - GitHub Pages uses **Source: GitHub Actions** (`build_type=workflow`).
 - Pushing to `main` runs `.github/workflows/pages.yml`: install, test, build, validate, upload `dist/` as the Pages artifact, deploy.
 - Initial publication verified 2026-12-25: the workflow run succeeded; the live site, `index.json`, `catalog.json` and icons returned HTTP 200; the live index was accepted by the official format-1 validator; and the published commit-pinned git spec for `dsh-india-locales` installed in a fresh profile and booted with a clean log.
-- Per-plugin pages verified live 2026-12-25: all 10 `/plugins/<slug>/` pages, `plugin-pages.json`, `styles.css` and `app.js` returned HTTP 200; each live page matched the local build output; and the index plugin pins were unchanged. Browser-rendered checks (card links, layout) remain unverified.
+- Per-plugin pages verified live 2026-12-25: all 10 `/plugins/<slug>/` pages, `plugin-pages.json`, `styles.css` and `app.js` returned HTTP 200; each live page matched the local build output; and the index plugin pins were unchanged. Browser rendering was verified the same day: the live catalog rendered all 10 cards, and each card's "Use cases & details →" link opened the right `/plugins/<slug>/` page with the shared stylesheet, loaded icon and all curated sections.
+- Browser and webfont verification 2026-12-25: in an isolated DSH 0.4.0-alpha.1 Web profile (first installed from the repository plugin directory, then from the published commit-pinned spec at `42fa4e7`), the language picker listed Hindi, Bengali, Urdu, Tamil and Telugu; switching applied `<html lang>` and the dictionaries, Urdu set `dir="rtl"`, and Tamil/Telugu screens rendered with the bundled Noto faces fetched from `plugins/dsh-india-locales/assets/fonts/` where this machine previously showed missing-glyph boxes. The built store site's ids page declared the five unicode-range faces but requested no font (no Indic text), while the locales page loaded all five and rendered them; the live site fonts, `styles.css` and `index.json` matched the build (`font/woff2`, HTTP 200). The plugin runtime verified in the browser is the byte-identical bundle and fonts shipped in later metadata-only commits.
 - The workflow also supports manual dispatch; the weekly schedule rebuilds the index and site from the curated list. Aggregation is a manual review step (`npm run aggregate`) rather than an automatic publisher, because every candidate needs human verification.
 
 ## Contributing and security
@@ -119,4 +122,4 @@ Open an issue or pull request with an India-relevant plugin (yours or one you ha
 
 ## License
 
-[MIT](LICENSE). Bundled third-party data and libraries retain their own licenses and attribution (see each plugin's README).
+[MIT](LICENSE). The catalog site and `dsh-india-locales` bundle Noto script webfonts under the SIL Open Font License 1.1 (see [site/fonts/README.md](site/fonts/README.md) and the plugin's `THIRD_PARTY_NOTICES.md`). Bundled third-party data and libraries retain their own licenses and attribution (see each plugin's README).
