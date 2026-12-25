@@ -41,7 +41,7 @@ dsh plugin --profile web add "git+https://github.com/srikanthlogic/dsh-india.git
 
 `dsh-india-locales` bundles Hindi, Bengali and Urdu dictionaries adapted from MIT-licensed `dsh-locale-pack` 0.11.2 (attribution in [its notices](plugins/locales/THIRD_PARTY_NOTICES.md)); its Tamil/Telugu core translations are original to this repository and not native-reviewed. It is a browser UI plugin: module behavior is unit-tested and install/boot was checked, but rendered language switching remains unverified. The other 17 Scheduled Languages of India are planned as dictionaries become available.
 
-`dsh-india-aiwatchdog` exposes nine read-only DSH tools over the public unauthenticated API and Markdown pages of AI Watchdogs India (`aiwatchdogs.in`), an open MIT civic-audit project on Indian public spending. It is unofficial and not affiliated with that project; it never joins the swarm, submits tasks or files RTIs. Findings are audit leads, not accusations: verify the cited official sources.
+`dsh-india-aiwatchdog` exposes nine read-only DSH tools over the public unauthenticated API and Markdown pages of AI Watchdogs India (`aiwatchdogs.in`), an open MIT civic-audit project on Indian public spending. It is unofficial and not affiliated with that project; it never joins the swarm, submits tasks or files RTIs. Findings are audit leads, not accusations: verify the cited official sources. It was installed from its published git-pinned spec in an isolated DSH 0.4.0-alpha.1 profile and booted cleanly; its tools were exercised against the live API with schema validation, but not end-to-end inside a DSH agent session.
 
 ## Aggregated plugins (verified in an isolated profile)
 

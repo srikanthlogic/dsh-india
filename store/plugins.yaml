@@ -114,7 +114,7 @@ plugins:
       - free
       - open-source
     india_reason: "Read-only DSH tools over the public API of AI Watchdogs India (aiwatchdogs.in), an open civic-audit project on Indian public spending: audit projects, task queues, findings, contributor leaderboards, live swarm telemetry, the retraction ledger and Markdown pages. Unofficial; no credentials and no writes."
-    verification: "2026-12-25: 26 offline unit/tool tests pass (argument validation, URL building, mappings, renderers, output-schema conformance, GET-only request metadata, error paths), and all nine tools were exercised against the live aiwatchdogs.in public API with output-schema validation."
+    verification: "2026-12-25: 26 offline unit/tool tests pass (argument validation, URL building, mappings, renderers, output-schema conformance, GET-only request metadata, error paths), and all nine tools were exercised against the live aiwatchdogs.in public API with output-schema validation. Installed from the published git-pinned spec (commit 5519c30bf9bd5c120880cc5465ddff2130c7fe4e, path plugins/aiwatchdog) in a fresh isolated DSH 0.4.0-alpha.1 profile: --dump-config shows the dsh-india-aiwatchdog row and the Web profile booted with a clean log. An end-to-end tool call inside a running DSH agent session and rendered catalog UI were not exercised."
 
   # --- Aggregated (third-party) plugins, verified in an isolated profile ---
 
