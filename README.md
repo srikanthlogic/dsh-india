@@ -37,12 +37,21 @@ dsh plugin --profile web add "git+https://github.com/srikanthlogic/dsh-india.git
 | `dsh-india-upi` | Build and parse `upi://pay` deep links and QR payloads; format only, no payment initiation or PIN handling. | None |
 | `dsh-india-translit` | Transliterate across Indian scripts and romanization schemes (WASM engine), and normalize Indic/Urdu digits to ASCII. | None |
 
-More original plugins (Indic locale pack, etc.), verified aggregation, credentialed connectors, and sensitive tools follow the [PLAN.md](PLAN.md) roadmap.
+## Aggregated plugins (verified in an isolated profile)
+
+Each entry is a pinned third-party npm version. Verified here means we inspected the package, installed that exact version in a disposable DSH 0.4.0-alpha.1 profile, confirmed its `--dump-config` row, and booted the Web profile with a clean log. It is not a browser UI or feature test; the limits are listed.
+
+| Plugin | Version | What it does | Notes and limits |
+|---|---|---|---|
+| `@mimateinn/dsh-i18n` | 0.2.1 | Adds 20 Web UI locales including Hindi (715 strings each), with English fallback and optional auto-translation of longer English text through the configured model route. | MIT. Pinned to 0.2.1 because newer 0.2.x releases declare DSH peer ranges that reject 0.4.0-alpha.1. The Hindi dictionary is present and the host booted cleanly; Hindi rendering and auto-translation were not exercised in a browser. Labeled `network` because auto-translation calls your model. |
+| `dsh-translate` | 0.4.0 | Display-layer translation of rendered DSH Web UI prose into a target language (for example an Indian language) using your own model route; keeps code, commands, paths, identifiers and numbers intact, with a local cache. | Apache-2.0, listed under the `general-utilities` exception. Declares Node >=24.9; install/`--dump-config`/boot verified on Node 24.24.0 and boot also checked on Node 22.23.3. The translation flow itself needs a live model route and browser and was not exercised. |
+
+More original plugins (Indic locale pack, etc.), credentialed connectors, and sensitive tools follow the [PLAN.md](PLAN.md) roadmap.
 
 ## Trust and listing policy
 
 - **Original** — authored in this repository; installed and exercised on the DSH version in the index, with tests. Labeled `verified`, `original`.
-- **Aggregated, verified** — third-party plugin we inspected and exercised in an isolated profile before listing.
+- **Aggregated, verified** — third-party package inspected and pinned to one version, license-checked, statically scanned, installed in an isolated profile, confirmed in `--dump-config`, and booted; feature-level and browser limits are recorded on each entry.
 - **Aggregated, listed** — inspected (manifest, license, static tarball scan, compatibility) but not executed by us.
 - Labels describe behavior: `offline`, `network`, `needs-api-key`, `local-only`, `sensitive`, etc.
 - Excluded: unresolvable versions, incompatible versions, missing/forbidden licenses, install scripts or obfuscated code that fails review, telemetry by default, official-looking names or emblems.
@@ -54,8 +63,11 @@ India relevance is required; a `general-utilities` category is reserved for broa
 ```text
 store/store.yaml       store identity, Pages settings, categories, labels, sort keys
 store/plugins.yaml     curated source of truth: one entry per listed plugin
-store/sources.yaml     pinned upstream sources for aggregation (next milestone)
+store/sources.yaml     pinned upstream sources for aggregation
+store/relevance.yaml   reviewed India-relevance lexicon, watchlist, and rejects
+store/aggregation-report.json  output of the latest aggregation scan (leads only)
 tooling/               index builder, validator, static site copier
+tooling/aggregate.mjs  catalog/npm aggregation scanner (never edits plugins.yaml)
 plugins/<id>/          original DSH plugin packages (workspace members)
 site/                  static catalog template (HTML/CSS/JS, no external assets)
 dist/                  generated site + index.json + icons (gitignored build output)
@@ -66,11 +78,12 @@ The index is generated, never hand-edited. `tooling/build-index.mjs` reads `stor
 
 ## Development
 
-Requires Node.js >= 22.19 and Git history (commit pins and timestamps come from `git log`).
+Requires Node.js >= 22.19 for the store tooling and original plugins, and Git history (commit pins and timestamps come from `git log`). Aggregated entries may declare a newer Node.js requirement; see the table above.
 
 ```sh
 npm install
 npm test              # unit + tool-registration tests for every plugin
+npm run aggregate     # scan pinned catalog + npm, write store/aggregation-report.json (leads only)
 npm run build         # dist/index.json, dist/catalog.json, dist/icons/, dist/index.html
 npm run validate      # validates dist/index.json with the official validator
 npm run check         # test + build + validate
@@ -78,12 +91,14 @@ npm run check         # test + build + validate
 
 Before building the index, commit changes to `plugins/`: original versions are pinned to the last commit touching their package directory, and the build fails on uncommitted plugin changes.
 
+`npm run aggregate` needs network access the first time; results are cached under `store/.cache/` (ignored). Use `npm run aggregate -- --refresh` to bypass the cache. It only prints/writes candidates and never edits `store/plugins.yaml`: review the report, verify a version in an isolated profile, then add a pinned `origin: aggregated` entry. Aggregated versions are pinned by exact version, npm publish timestamp, and (when declared) `engines.dsh`.
+
 ## Deployment (GitHub Pages)
 
 - Repository, branch, and Pages URL are configured in `store/store.yaml`.
 - In the repository's **Settings → Pages**, set **Source** to **GitHub Actions**.
 - Pushing to `main` runs `.github/workflows/pages.yml`: install, test, build, validate, upload `dist/` as the Pages artifact, deploy.
-- The workflow also supports manual dispatch; a weekly schedule can refresh the aggregation/build once the pipeline exists.
+- The workflow also supports manual dispatch; the weekly schedule rebuilds the index and site from the curated list. Aggregation is a manual review step (`npm run aggregate`) rather than an automatic publisher, because every candidate needs human verification.
 
 ## Contributing and security
 

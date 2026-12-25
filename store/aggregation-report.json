@@ -1,0 +1,92 @@
+{
+  "schema": 1,
+  "generatedAt": "2026-12-25T06:11:45.354Z",
+  "testedDsh": "0.4.0-alpha.1",
+  "catalog": {
+    "source": "awesome-dsh-plugin",
+    "snapshot": "2026.1224.39984",
+    "entries": 17144
+  },
+  "counts": {
+    "catalogEntries": 17144,
+    "matched": 2,
+    "rejected": 1,
+    "candidates": 2,
+    "compatible": 2
+  },
+  "candidates": [
+    {
+      "name": "@mimateinn/dsh-i18n",
+      "repoName": "dsh-i18n",
+      "title": "dsh-i18n",
+      "source": "catalog",
+      "themes": [
+        "languages"
+      ],
+      "terms": [
+        "hindi"
+      ],
+      "description": "Adds 20 locales (Traditional Chinese HK/TW, Japanese, Korean, French, German, Spanish, Portuguese, Italian, Russian, Ukrainian, Polish, Dutch, Turkish, Arabic, Hindi, Indonesian, Vietnamese, Thai, Swedish) to the DeepSeek Harness Web UI, with hand-polished translations, runtime fallbacks, and automatic translation of market and third-party text.",
+      "repo": "https://github.com/mimateinn/dsh-i18n",
+      "catalogCategory": "ui",
+      "analysis": {
+        "latestVersion": "0.2.6",
+        "latestCompatible": false,
+        "latestRequirement": "@deepseek-ai/dsh-llm >=0.1.0-rc.2 <0.1.1 || >=0.1.1-rc.1 <0.2.0-0; @deepseek-ai/dsh-client-locale >=0.1.0-rc.6 <0.1.1 || >=0.1.1-rc.1 <0.2.0-0",
+        "latestCompatibilityKind": "peerDependencies",
+        "compatibleVersion": "0.2.1",
+        "compatibleRequirement": "@deepseek-ai/dsh-llm >=0.1.0-rc.2; @deepseek-ai/dsh-client-locale >=0.1.0-rc.6",
+        "compatibleCompatibilityKind": "peerDependencies",
+        "dshBundle": true,
+        "license": "MIT",
+        "installScripts": [],
+        "deprecated": false,
+        "licenseAllowed": true,
+        "installableOnTestedDsh": true
+      }
+    },
+    {
+      "name": "dsh-translate",
+      "repoName": "dsh-translate",
+      "title": "dsh-translate",
+      "source": "watchlist",
+      "themes": [
+        "languages"
+      ],
+      "terms": [],
+      "description": null,
+      "repo": null,
+      "catalogCategory": null,
+      "reason": "Full-page translation of the rendered DSH Web GUI using the user's model route; useful for reading DSH in Indian languages (the package includes a Hindi README).",
+      "analysis": {
+        "latestVersion": "0.4.0",
+        "latestCompatible": true,
+        "latestRequirement": ">=0.3.0-rc.4 <0.5.0-0",
+        "latestCompatibilityKind": "engines.dsh",
+        "compatibleVersion": "0.4.0",
+        "compatibleRequirement": ">=0.3.0-rc.4 <0.5.0-0",
+        "compatibleCompatibilityKind": "engines.dsh",
+        "dshBundle": true,
+        "license": "Apache-2.0",
+        "installScripts": [],
+        "deprecated": false,
+        "licenseAllowed": true,
+        "installableOnTestedDsh": true
+      }
+    }
+  ],
+  "rejected": [
+    {
+      "name": "dsh-hydrosystem",
+      "repoName": "dsh-hydrosystem",
+      "themes": [
+        "markets"
+      ],
+      "terms": [
+        "nse"
+      ],
+      "reason": "\"NSE\" is the Nash-Sutcliffe efficiency metric in hydrology, not the National Stock Exchange."
+    }
+  ],
+  "note": "Leads only. A human reviews licenses, source code, install scripts, data handling, and an isolated install before a plugin may be added to store/plugins.yaml."
+}

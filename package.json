@@ -18,11 +18,12 @@
     "plugins/*"
   ],
   "scripts": {
+    "aggregate": "node tooling/aggregate.mjs",
     "build": "node tooling/build-index.mjs && node tooling/build-site.mjs",
     "build:index": "node tooling/build-index.mjs",
     "build:site": "node tooling/build-site.mjs",
     "validate": "node tooling/validate-index.mjs",
-    "test": "node --test plugins/*/test/*.test.mjs",
+    "test": "node --test plugins/*/test/*.test.mjs tooling/test/*.test.mjs",
     "check": "npm test && npm run build && npm run validate"
   },
   "devDependencies": {
@@ -32,4 +33,3 @@
     "yaml": "^2.9.1"
   }
 }
-

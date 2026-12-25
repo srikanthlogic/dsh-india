@@ -1,0 +1,115 @@
+# India relevance lexicon for tooling/aggregate.mjs.
+#
+# Matches are leads for human review only; they never auto-list a plugin.
+# Editing a term or reject here is a reviewed change.
+
+themes:
+  identity:
+    terms:
+      - aadhaar
+      - aadhar
+      - digilocker
+      - gstin
+      - gst
+      - ifsc
+      - upi
+      - vpa
+      - kyc
+      - permanent account number
+      - driving licence
+      - driving license
+      - voter id
+      - ration card
+  address:
+    terms:
+      - pincode
+      - pin code
+      - postal index
+      - india post
+      - indian postal
+  languages:
+    terms:
+      - hindi
+      - indic
+      - indian language
+      - indian languages
+      - indic script
+      - devanagari
+      - bhashini
+      - transliteration
+      - transliterate
+      - tamil
+      - telugu
+      - bengali
+      - marathi
+      - gujarati
+      - kannada
+      - malayalam
+      - punjabi
+      - odia
+      - assamese
+      - urdu
+      - sanskrit
+      - maithili
+      - dogri
+      - konkani
+      - manipuri
+      - bodo
+      - santali
+      - kashmiri
+      - sindhi
+      - nepali
+  travel:
+    terms:
+      - irctc
+      - indian railway
+      - indian railways
+      - indian rail
+      - pnr status
+      - train status
+  markets:
+    terms:
+      - sensex
+      - nifty
+      - nse
+      - bse
+      - amfi
+      - mutual fund
+      - indian stock
+      - indian shares
+  civic:
+    terms:
+      - bharat
+      - india
+      - indian
+      - delhi
+      - mumbai
+      - bengaluru
+      - bangalore
+      - chennai
+      - kolkata
+      - hyderabad
+      - ahmedabad
+      - pune
+      - ayurveda
+      - ondc
+      - diwali
+      - holi
+      - rakhi
+      - indian rupee
+      - inr
+      - lakh
+      - crore
+
+# Reviewed false positives: package name -> reason. Excluded before compatibility checks.
+reject:
+  dsh-hydrosystem: '"NSE" is the Nash-Sutcliffe efficiency metric in hydrology, not the National Stock Exchange.'
+
+# Manual nominations for broadly useful plugins (general-utilities exception).
+# Each still goes through compatibility checks and human verification.
+watchlist:
+  - name: dsh-translate
+    themes:
+      - languages
+    reason: "Full-page translation of the rendered DSH Web GUI using the user's model route; useful for reading DSH in Indian languages (the package includes a Hindi README)."
+

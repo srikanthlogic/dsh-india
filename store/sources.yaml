@@ -1,6 +1,6 @@
-# Upstream sources for the aggregation pipeline (next milestone).
-# Pinned snapshots keep rebuilds reproducible; the generator reads these only to
-# find candidates, then verifies them independently before listing.
+# Upstream sources scanned by tooling/aggregate.mjs.
+# Pinned snapshots keep scans reproducible; the scanner reads these only to
+# find candidates, then a human verifies them independently before listing.
 
 sources:
   - id: awesome-dsh-plugin
@@ -33,4 +33,3 @@ sources:
   - id: manual
     kind: submission
     note: "India-relevant DSH plugins reported by contributors; reviewed like any other candidate."
-

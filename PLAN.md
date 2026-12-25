@@ -12,7 +12,7 @@ Run a curated, India-focused DSH plugin store:
 
 1. **Index store** — a valid DSH plugin-market **format 1** index (`index.json` + icons) served from a fast, India-reachable HTTPS endpoint, plus a browsable static catalog site and install docs.
 2. **Aggregate** — list existing, genuinely India-relevant DSH plugins from the community ecosystem (after verification), and wrap capable India npm/MCP services as DSH bundles where they are not yet DSH plugins.
-3. **Build** — author original `@india-dsh/*` DSH plugins covering India-specific everyday, language, identity, payments, and data workflows.
+3. **Build** — author original `dsh-india-*` DSH plugins covering India-specific everyday, language, identity, payments, and data workflows.
 4. **Trust** — every listed entry carries provenance, a capability/risk profile, and a verification tier. Nothing is listed unverified.
 
 **Not in scope (for now):** being an official DeepSeek/Government of India product; moving money; storing Aadhaar/identity data; scraping IRCTC/gov sites; a DSH fork.
@@ -71,7 +71,7 @@ plugins:
     india_reason: "Adds Hindi (among 20) locales to the DSH Web UI."
     pinned_version: 0.2.6           # optional; else highest compatible
     notes: "..."
-  - name: "@india-dsh/ids"
+  - name: "dsh-india-ids"
     tier: original
     origin: workspace
     category: india-identity
@@ -122,11 +122,11 @@ Design rules for every plugin: standalone bundle per the DSH plugin spec (`dsh.b
 
 | Plugin | What it does | Capability |
 |---|---|---|
-| `@india-dsh/ids` | Validate/normalize/mask Aadhaar (Verhoeff), PAN, GSTIN (state + checksum), IFSC, UPI VPA, PIN code, Indian mobile; GST state codes. Never stores inputs. | offline tools |
-| `@india-dsh/money` | INR formatting (lakh/crore, Indian grouping, ₹), amount-in-words (Indian numbering), GST invoice split (CGST/SGST/IGST, inclusive/exclusive, rounding), fiscal-year/quarter helpers (Apr–Mar). | offline tools |
-| `@india-dsh/pincode` | Offline India Post PIN directory: lookup by PIN, search by city/district/state, nearest; bundled dataset with version + licence. | offline tools + data |
-| `@india-dsh/upi` | Build/parse `upi://pay` deep links and NPCI-spec QR payloads; validate VPA/amount/currency/params. No payment initiation, no PIN handling. | offline tools |
-| `@india-dsh/translit` | Indic transliteration (Devanagari/IAST/ITRANS/Hinglish), Unicode normalize Indic digits, collation helpers; wraps vetted libraries. | offline tools |
+| `dsh-india-ids` | Validate/normalize/mask Aadhaar (Verhoeff), PAN, GSTIN (state + checksum), IFSC, UPI VPA, PIN code, Indian mobile; GST state codes. Never stores inputs. | offline tools |
+| `dsh-india-money` | INR formatting (lakh/crore, Indian grouping, ₹), amount-in-words (Indian numbering), GST invoice split (CGST/SGST/IGST, inclusive/exclusive, rounding), fiscal-year/quarter helpers (Apr–Mar). | offline tools |
+| `dsh-india-pincode` | Offline India Post PIN directory: lookup by PIN, search by city/district/state, nearest; bundled dataset with version + licence. | offline tools + data |
+| `dsh-india-upi` | Build/parse `upi://pay` deep links and NPCI-spec QR payloads; validate VPA/amount/currency/params. No payment initiation, no PIN handling. | offline tools |
+| `dsh-india-translit` | Indic transliteration (Devanagari/IAST/ITRANS/Hinglish), Unicode normalize Indic digits, collation helpers; wraps vetted libraries. | offline tools |
 
 Each ships tools plus tests; sizeable data (e.g. PIN DB) is bundled if reasonable, else fetched once with pinned checksum.
 
@@ -134,21 +134,21 @@ Each ships tools plus tests; sizeable data (e.g. PIN DB) is bundled if reasonabl
 
 | Plugin | What it does |
 |---|---|
-| `@india-dsh/indic-locales` | Client UI locale pack adding Hindi + top Indic languages (Tamil, Telugu, Bengali, Marathi, Gujarati, Kannada, Malayalam, Punjabi, Odia, Assamese; Urdu if appropriate) via DSH's locale API. One plugin, language picker; start with high-quality Hindi + 3–4 languages, then expand. Reviews per language; fallback to English. |
+| `dsh-india-locales` | Client UI locale pack adding Hindi + top Indic languages (Tamil, Telugu, Bengali, Marathi, Gujarati, Kannada, Malayalam, Punjabi, Odia, Assamese; Urdu if appropriate) via DSH's locale API. One plugin, language picker; start with high-quality Hindi + 3–4 languages, then expand. Reviews per language; fallback to English. |
 
 ### Phase C — credentialed/API-backed connectors (user-supplied keys)
 
 | Plugin | What it does | Guardrails |
 |---|---|---|
-| `@india-dsh/bhashini` | Bhashini (ULCA) translation, transliteration, ASR/TTS across scheduled languages. | `needs-api-key`, `network`; requests only on user action; no logging of content; clear no-key guidance. |
-| `@india-dsh/markets` | AMFI mutual-fund NAV, Indian indices/quotes via permitted provider adapters; INR views. | Read-only, cached, rate-limited; ToS review per provider; no advice; no trading. |
-| `@india-dsh/rail` | Station search, schedules, train running status, PNR status via authorized/provider APIs. | Provider adapters; PNR treated as personal data, never logged/persisted; no booking, no captcha bypass/scraping. |
+| `dsh-india-bhashini` | Bhashini (ULCA) translation, transliteration, ASR/TTS across scheduled languages. | `needs-api-key`, `network`; requests only on user action; no logging of content; clear no-key guidance. |
+| `dsh-india-markets` | AMFI mutual-fund NAV, Indian indices/quotes via permitted provider adapters; INR views. | Read-only, cached, rate-limited; ToS review per provider; no advice; no trading. |
+| `dsh-india-rail` | Station search, schedules, train running status, PNR status via authorized/provider APIs. | Provider adapters; PNR treated as personal data, never logged/persisted; no booking, no captcha bypass/scraping. |
 | **MCP bridge bundles** | Wrap existing India MCP servers (rail, fintech, gov-data) as DSH config-only bundles. | Per-server security review; credentials via DSH config; `needs-api-key`/`network`. |
 
 ### Phase D — sensitive, only after legal/security review
 
-- `@india-dsh/ekyc-local` — parse/verify user-supplied **offline Aadhaar eKYC XML/ZIP** locally (UIDAI certs, masked output), no storage of Aadhaar numbers, explicit consent UX.
-- `@india-dsh/redact` — PII detection/redaction for Indian identifiers in text/logs (Aadhaar, PAN, GSTIN, phone, UPI VPA, IFSC).
+- `dsh-india-ekyc-local` — parse/verify user-supplied **offline Aadhaar eKYC XML/ZIP** locally (UIDAI certs, masked output), no storage of Aadhaar numbers, explicit consent UX.
+- `dsh-india-redact` — PII detection/redaction for Indian identifiers in text/logs (Aadhaar, PAN, GSTIN, phone, UPI VPA, IFSC).
 - Submission portal / community plugin intake, store UI helpers, opt-in analytics in the catalog site only.
 
 **Explicitly excluded:** DigiLocker/Aadhaar network auth without a licensed provider and legal review; payment initiation; storing Aadhaar/eKYC/UPI credentials; scraping IRCTC/NTES/NSE/BSE; investment advice.
@@ -213,12 +213,16 @@ Ongoing: scheduled refresh, DSH release compatibility, security review, communit
 ## 12. Implementation status (2026-12-25)
 
 - **M0 done:** Git repository initialized; `store/store.yaml`, `store/plugins.yaml`, `store/sources.yaml`; official validator pinned; generated index validated; static catalog site and GitHub Pages workflow added.
-- **M2 in progress:** five original offline plugins built, tested and built into the index:
+- **M1 in progress — pipeline implemented, curated list still small:**
+  - `tooling/aggregate.mjs` + `store/relevance.yaml` scan the pinned 17,144-entry `awesome-dsh-plugin` catalog (snapshot 2026.1224.39984), apply India lexicon and a reviewed reject list, analyze candidate npm packuments/versions for DSH compatibility, license allowlist, install scripts, and license/peer/`engines.dsh` rules. Output is `store/aggregation-report.json`; the tool never edits `plugins.yaml`. Cache under `store/.cache/aggregation`; `--refresh` supported. Unit tests cover lexicon and compatibility rules.
+  - Catalog scan found only two real leads: `@mimateinn/dsh-i18n` (compatible at 0.2.1; latest 0.2.6 declares pre-0.2 DSH peers) and `dsh-translate` 0.4.0 (Apache-2.0; declared Node >=24.9). Both were installed in isolated DSH 0.4.0-alpha.1 profiles, confirmed in `--dump-config`, and booted cleanly (`dsh-translate` on Node 22.23.3 and 24.24.0). They are listed as `origin: aggregated`, pinned by version/timestamp, with browser/feature limits documented in README and `verification` fields.
+  - The M1 target of 10–15 verified entries is **not met**: the community catalog has essentially no India-specific DSH plugins. Aggregation remains open for ongoing discovery/submissions; existing locale plugins mostly target pre-0.4 DSH peers.
+- **M2 offline originals complete in code:** five original offline plugins built, tested and built into the index:
   - `dsh-india-ids` — `india_id_validate`, `india_id_mask` (Aadhaar/PAN/GSTIN/IFSC/UPI VPA/PIN/mobile).
   - `dsh-india-money` — `india_format_inr`, `india_amount_in_words`, `india_gst_split`, `india_fiscal_period`.
   - `dsh-india-pincode` — `india_pincode_lookup`, `india_pincode_search`, `india_pincode_areas` (bundled India Post snapshot, GODL-India data attribution included).
   - `dsh-india-upi` — `india_upi_build_link`, `india_upi_parse_link` (format only).
   - `dsh-india-translit` — `indic_list_schemes`, `indic_transliterate`, `indic_normalize_text` (WASM engine via MIT `@indic-transliteration/sanscript`).
-- **Verification so far:** 30 unit/tool-registration tests pass; generated index passes the official format-1 validator; `ids` and `money` were installed in a disposable DSH profile, composed into the profile config, and the temp profile booted on localhost without errors (pincode/upi/translit need their own install/boot check after this index build).
-- **Pending / not yet verified:** GitHub push and Pages publication (local `gh` token is invalid; npm is not logged in); rendered catalog/card/icon checks in a browser; aggregation pipeline; Indic locale pack; later-phase credentialed and sensitive plugins.
-- **Next up:** aggregation pipeline + relevance filter (M1), Indic locale pack (M3), then credentialed and sensitive plugins.
+- **Verification so far:** 33 unit/tool-registration/aggregation tests pass; generated index with 5 originals + 2 aggregated passes the official format-1 validator; all five originals were installed in a disposable DSH profile, composed in `--dump-config`, and the profile booted with a clean log. Rendered browser checks were not possible here.
+- **Pending / not yet verified:** GitHub push and Pages publication (local `gh` token is invalid; npm is not logged in), so the listed URLs are not live yet; rendered catalog/card/icon checks in a browser; aggregated browser/feature behavior; npm publication of originals; Indic locale pack; later-phase credentialed and sensitive plugins.
+- **Next up:** M3 Indic locale pack (client UI locale plugin, Hindi first, all scheduled languages as available), then M4 credentialed providers and M5 sensitive tools after legal/security review; publish originals and Pages once authentication is available.

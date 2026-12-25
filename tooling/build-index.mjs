@@ -149,6 +149,41 @@ function copyPluginIcon(dir, pkg, pluginName) {
   return `icons/${output}`
 }
 
+/** Shared metadata validation for original and aggregated entries. */
+function pluginMetadata(entry, declarations, fallbackKeywords = []) {
+  if (typeof entry.category !== 'string' || entry.category.trim() === '') {
+    throw new Error(`${entry.name}: category is required`)
+  }
+  if (!Object.hasOwn(declarations.categories, entry.category)) {
+    throw new Error(`${entry.name}: category ${JSON.stringify(entry.category)} is not declared in store/store.yaml`)
+  }
+  const labels = Array.isArray(entry.labels) ? entry.labels : []
+  if (new Set(labels).size !== labels.length) throw new Error(`${entry.name}: labels must not repeat`)
+  for (const label of labels) {
+    if (!Object.hasOwn(declarations.labels, label)) {
+      throw new Error(`${entry.name}: label ${JSON.stringify(label)} is not declared in store/store.yaml`)
+    }
+  }
+  const keywordSource = Array.isArray(entry.keywords) ? entry.keywords : fallbackKeywords
+  const keywords = keywordSource
+    .filter(keyword => typeof keyword === 'string' && keyword.trim() !== '')
+    .map(keyword => keyword.trim())
+  const sortKeys = {}
+  for (const [id, value] of Object.entries(entry.sortKeys ?? {})) {
+    if (!Object.hasOwn(declarations.sortKeys, id)) {
+      throw new Error(`${entry.name}: sort key ${JSON.stringify(id)} is not declared in store/store.yaml`)
+    }
+    if (value === null) continue
+    if (typeof value !== 'number' || !Number.isFinite(value)) {
+      throw new Error(`${entry.name}: sort key ${id} must be a finite number or null`)
+    }
+    sortKeys[id] = value
+  }
+  const metadata = { category: entry.category, keywords, labels }
+  if (Object.keys(sortKeys).length > 0) metadata.sortKeys = sortKeys
+  return metadata
+}
+
 function buildOriginal(entry, config, declarations) {
   if (typeof entry.path !== 'string' || entry.path.trim() === '') {
     throw new Error(`${entry.name}: path is required for an original plugin`)
@@ -170,10 +205,6 @@ function buildOriginal(entry, config, declarations) {
   if (typeof pkg.version !== 'string' || semver.valid(pkg.version) !== pkg.version) {
     throw new Error(`${entry.name}: package.json version must be an exact SemVer version`)
   }
-  if (!entry.category) throw new Error(`${entry.name}: category is required`)
-  if (!Object.hasOwn(declarations.categories, entry.category)) {
-    throw new Error(`${entry.name}: category ${JSON.stringify(entry.category)} is not declared in store/store.yaml`)
-  }
   if (typeof pkg.license !== 'string' || !ALLOWED_LICENSES.has(pkg.license)) {
     throw new Error(`${entry.name}: license must be one of ${[...ALLOWED_LICENSES].join(', ')}`)
   }
@@ -189,36 +220,13 @@ function buildOriginal(entry, config, declarations) {
   const title = localizedText(entry.title ?? titles, `${entry.name}: locale meta.title`)
   const description = localizedText(entry.description ?? descriptions, `${entry.name}: locale meta.description`)
 
-  const labels = Array.isArray(entry.labels) ? entry.labels : []
-  if (new Set(labels).size !== labels.length) throw new Error(`${entry.name}: labels must not repeat`)
-  for (const label of labels) {
-    if (!Object.hasOwn(declarations.labels, label)) {
-      throw new Error(`${entry.name}: label ${JSON.stringify(label)} is not declared in store/store.yaml`)
-    }
-  }
-  const keywords = (Array.isArray(entry.keywords) ? entry.keywords : Array.isArray(pkg.keywords) ? pkg.keywords : [])
-    .filter(keyword => typeof keyword === 'string' && keyword.trim() !== '')
-    .map(keyword => keyword.trim())
-  const sortKeys = {}
-  for (const [id, value] of Object.entries(entry.sortKeys ?? {})) {
-    if (!Object.hasOwn(declarations.sortKeys, id)) {
-      throw new Error(`${entry.name}: sort key ${JSON.stringify(id)} is not declared in store/store.yaml`)
-    }
-    if (value === null) continue
-    if (typeof value !== 'number' || !Number.isFinite(value)) {
-      throw new Error(`${entry.name}: sort key ${id} must be a finite number or null`)
-    }
-    sortKeys[id] = value
-  }
-
   const repoUrl = `https://github.com/${config.github.owner}/${config.github.repo}`
   const homepage = entry.homepage
     ?? (typeof pkg.homepage === 'string' ? pkg.homepage : `${repoUrl}/tree/${config.github.branch}/${relPath}#readme`)
   const { sha, timestamp } = pinCommit(relPath)
   const icon = copyPluginIcon(dir, pkg, entry.name)
 
-  const metadata = { category: entry.category, keywords, labels }
-  if (Object.keys(sortKeys).length > 0) metadata.sortKeys = sortKeys
+  const metadata = pluginMetadata(entry, declarations, Array.isArray(pkg.keywords) ? pkg.keywords : [])
 
   return {
     name: entry.name,
@@ -235,6 +243,92 @@ function buildOriginal(entry, config, declarations) {
         publishTimestamp: timestamp,
         source: { type: 'git', url: repoUrl, commit: sha, path: relPath },
         engines: { dsh: range },
+      },
+    ],
+  }
+}
+
+/**
+ * A verified third-party version, pinned by exact version and publish time.
+ * Install provenance is the npm registry; nothing is fetched at build time.
+ */
+function buildAggregated(entry, config, declarations) {
+  if (typeof entry.version !== 'string' || semver.valid(entry.version) !== entry.version) {
+    throw new Error(`${entry.name}: version must be an exact SemVer version`)
+  }
+  if (!Number.isInteger(entry.publishTimestamp) || entry.publishTimestamp < 0 || entry.publishTimestamp >= 1e11) {
+    throw new Error(`${entry.name}: publishTimestamp must be an integer number of Unix seconds`)
+  }
+  const title = localizedText(entry.title, `${entry.name}: title`)
+  const description = localizedText(entry.description, `${entry.name}: description`)
+  const metadata = pluginMetadata(entry, declarations)
+
+  let enginesDsh
+  if (entry.enginesDsh !== undefined) {
+    if (typeof entry.enginesDsh !== 'string' || semver.validRange(entry.enginesDsh) === null) {
+      throw new Error(`${entry.name}: enginesDsh must be a SemVer range`)
+    }
+    if (!semver.satisfies(config.dshVersion, entry.enginesDsh, { includePrerelease: true })) {
+      throw new Error(`${entry.name}: enginesDsh ${JSON.stringify(entry.enginesDsh)} does not accept tested DSH ${config.dshVersion}`)
+    }
+    enginesDsh = entry.enginesDsh
+  }
+  let registry
+  if (entry.registry !== undefined) {
+    if (typeof entry.registry !== 'string' || !URL.canParse(entry.registry) || new URL(entry.registry).protocol !== 'https:') {
+      throw new Error(`${entry.name}: registry must be an absolute https URL`)
+    }
+    registry = entry.registry
+  }
+  let icon
+  if (entry.icon !== undefined) {
+    if (typeof entry.icon !== 'string' || !URL.canParse(entry.icon) || new URL(entry.icon).protocol !== 'https:') {
+      throw new Error(`${entry.name}: icon must be an absolute https URL (or omit it)`)
+    }
+    icon = entry.icon
+  }
+  let author
+  if (entry.author !== undefined) {
+    if (typeof entry.author !== 'string' || entry.author.trim() === '') {
+      throw new Error(`${entry.name}: author must be non-empty text`)
+    }
+    author = entry.author.trim()
+  }
+  let homepage
+  if (entry.homepage !== undefined) {
+    if (typeof entry.homepage !== 'string' || !URL.canParse(entry.homepage)) {
+      throw new Error(`${entry.name}: homepage must be an absolute URL`)
+    }
+    homepage = entry.homepage
+  }
+  let repository
+  if (entry.repository !== undefined) {
+    const candidate = typeof entry.repository === 'string' ? { url: entry.repository } : entry.repository
+    if (!candidate || typeof candidate.url !== 'string' || !URL.canParse(candidate.url)) {
+      throw new Error(`${entry.name}: repository must be a URL or { url, directory? }`)
+    }
+    if (candidate.directory !== undefined && (typeof candidate.directory !== 'string' || candidate.directory.trim() === '')) {
+      throw new Error(`${entry.name}: repository.directory must be non-empty text`)
+    }
+    repository = { url: candidate.url, ...(candidate.directory ? { directory: candidate.directory } : {}) }
+  }
+
+  const source = { type: 'npm', ...(registry ? { registry } : {}) }
+  return {
+    name: entry.name,
+    title,
+    description,
+    ...(icon ? { icon } : {}),
+    ...(author ? { author } : {}),
+    ...(homepage ? { homepage } : {}),
+    ...(repository ? { repository } : {}),
+    metadata,
+    versions: [
+      {
+        version: entry.version,
+        publishTimestamp: entry.publishTimestamp,
+        source,
+        ...(enginesDsh ? { engines: { dsh: enginesDsh } } : {}),
       },
     ],
   }
@@ -280,7 +374,7 @@ function buildIndex() {
     if (entry.origin === 'original') {
       plugins.push(buildOriginal(entry, config, declarations))
     } else if (entry.origin === 'aggregated') {
-      throw new Error(`${entry.name}: aggregated listings are added by the aggregation milestone; not supported yet`)
+      plugins.push(buildAggregated(entry, config, declarations))
     } else {
       throw new Error(`${entry.name}: origin must be "original" or "aggregated"`)
     }
@@ -335,4 +429,3 @@ try {
   console.error(`build-index: ${error.message}`)
   process.exitCode = 1
 }
-
