@@ -1,0 +1,15 @@
+{
+  "phase.active": "தொடர்ந்திருக்கும் இலக்கு",
+  "phase.active.disarmed": "செயலில் இல்லாத இலக்கு",
+  "phase.paused": "இடைநிறுத்தப்பட்ட இலக்கு",
+  "phase.blocked": "தடுக்கப்பட்ட இலக்கு",
+  "objective.aria": "இலக்கு நோக்கம்",
+  "commandInput.aria": "கட்டளை உள்ளீடு",
+  "action.save": "இலக்கைச் சேமி",
+  "action.cancel": "திருத்தத்தைத் திரும்பப்பெறு",
+  "action.pause": "இலக்கை இடைநிறுத்து",
+  "action.resume": "இலக்கைத் தொடர்",
+  "action.edit": "இலக்கைத் திருத்து",
+  "action.clear": "இலக்கை அழி"
+}
+

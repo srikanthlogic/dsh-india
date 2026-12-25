@@ -1,0 +1,15 @@
+{
+  "phase.active": "కొనసాగుతున్న లక్ష్యం",
+  "phase.active.disarmed": "నిష్క్రియ లక్ష్యం",
+  "phase.paused": "నిలిపివేసిన లక్ష్యం",
+  "phase.blocked": "నిరోధించబడిన లక్ష్యం",
+  "objective.aria": "లక్ష్య వివరణ",
+  "commandInput.aria": "ఆదేశ ఇన్‌పుట్",
+  "action.save": "లక్ష్యాన్ని సేవ్ చేయండి",
+  "action.cancel": "సవరణను రద్దు చేయండి",
+  "action.pause": "లక్ష్యాన్ని నిలిపివేయండి",
+  "action.resume": "లక్ష్యాన్ని కొనసాగించండి",
+  "action.edit": "లక్ష్యాన్ని సవరించండి",
+  "action.clear": "లక్ష్యాన్ని తొలగించండి"
+}
+

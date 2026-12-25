@@ -36,6 +36,9 @@ dsh plugin --profile web add "git+https://github.com/srikanthlogic/dsh-india.git
 | `dsh-india-pincode` | PIN code → state/district(s), PIN codes by state/district, states/districts list, offline from a bundled India Post snapshot (GODL-India data). | None |
 | `dsh-india-upi` | Build and parse `upi://pay` deep links and QR payloads; format only, no payment initiation or PIN handling. | None |
 | `dsh-india-translit` | Transliterate across Indian scripts and romanization schemes (WASM engine), and normalize Indic/Urdu digits to ASCII. | None |
+| `dsh-india-locales` | Adds Hindi, Bengali, Urdu, Tamil and Telugu to the Web UI language picker: broad 5,626-entry Hindi/Bengali/Urdu dictionaries (adapted from MIT `dsh-locale-pack`; 5,097 keys match DSH 0.4.0-alpha.1) plus initial core Tamil/Telugu translations, with English fallback and RTL direction for Urdu. | None |
+
+`dsh-india-locales` bundles Hindi, Bengali and Urdu dictionaries adapted from MIT-licensed `dsh-locale-pack` 0.11.2 (attribution in [its notices](plugins/locales/THIRD_PARTY_NOTICES.md)); its Tamil/Telugu core translations are original to this repository and not native-reviewed. It is a browser UI plugin: module behavior is unit-tested and install/boot was checked, but rendered language switching remains unverified. The other 17 Scheduled Languages of India are planned as dictionaries become available.
 
 ## Aggregated plugins (verified in an isolated profile)
 
@@ -46,7 +49,7 @@ Each entry is a pinned third-party npm version. Verified here means we inspected
 | `@mimateinn/dsh-i18n` | 0.2.1 | Adds 20 Web UI locales including Hindi (715 strings each), with English fallback and optional auto-translation of longer English text through the configured model route. | MIT. Pinned to 0.2.1 because newer 0.2.x releases declare DSH peer ranges that reject 0.4.0-alpha.1. The Hindi dictionary is present and the host booted cleanly; Hindi rendering and auto-translation were not exercised in a browser. Labeled `network` because auto-translation calls your model. |
 | `dsh-translate` | 0.4.0 | Display-layer translation of rendered DSH Web UI prose into a target language (for example an Indian language) using your own model route; keeps code, commands, paths, identifiers and numbers intact, with a local cache. | Apache-2.0, listed under the `general-utilities` exception. Declares Node >=24.9; install/`--dump-config`/boot verified on Node 24.24.0 and boot also checked on Node 22.23.3. The translation flow itself needs a live model route and browser and was not exercised. |
 
-More original plugins (Indic locale pack, etc.), credentialed connectors, and sensitive tools follow the [PLAN.md](PLAN.md) roadmap.
+Credentialed connectors and sensitive tools follow the [PLAN.md](PLAN.md) roadmap.
 
 ## Trust and listing policy
 

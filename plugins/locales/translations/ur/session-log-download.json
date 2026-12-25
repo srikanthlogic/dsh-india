@@ -1,0 +1,16 @@
+{
+  "dialog.close": "بند کریں",
+  "dialog.commandFailed": "سیشن برآمد شروع نہیں ہو سکا۔",
+  "dialog.errorTitle": "سیشن برآمد ناکام ہو گیا",
+  "dialog.preparingDescription": "منتخب کردہ سیشن، اس کے ذیلی سیشنز، اور منسلک فائلوں پر مشتمل ایک ZIP فائل تیار کی جا رہی ہے۔",
+  "dialog.preparingTitle": "سیشن برآمد کیا جا رہا ہے",
+  "dialog.session": "سیشن: {sessionId}",
+  "dialog.successDescription": "براؤزر سیشن زپ ڈاؤن لوڈ کر رہا ہے۔",
+  "dialog.successTitle": "سیشن ڈاؤن لوڈ شروع ہو گیا",
+  "menu.copyMarkdown": "سیشن کو مارکڈاؤن فارمیٹ میں نقل کریں",
+  "menu.download": "سیشن لاگ ڈاؤن لوڈ کریں",
+  "menu.feedback": "تاثرات",
+  "toast.clipboardFailed": "کلپ بورڈ میں متن لکھنے میں ناکامی ہوئی۔ کلپ بورڈ کی اجازتوں کی جانچ کریں اور دوبارہ کوشش کریں۔",
+  "toast.copied": "سیشن کو مارکڈاؤن فارمیٹ میں نقل کر دیا گیا ہے۔",
+  "toast.preparationFailed": "نقل کرنے کے لیے سیشن کو پڑھنے میں ناکامی ہوئی۔ دوبارہ کوشش کریں۔"
+}

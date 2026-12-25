@@ -1,0 +1,72 @@
+{
+  "name": "dsh-india-locales",
+  "version": "0.1.0",
+  "description": "Adds Indic languages to the DeepSeek Harness Web UI language picker with bundled, offline UI dictionaries: broad Hindi, Bengali and Urdu packs (adapted from MIT dsh-locale-pack) plus core Tamil and Telugu translations, English fallback, and RTL direction handling for Urdu.",
+  "license": "MIT",
+  "author": "dsh-india contributors",
+  "type": "module",
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./lib/client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "lib",
+    "scripts",
+    "translations",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md",
+    "THIRD_PARTY_NOTICES.md",
+    "LICENSES",
+    "LICENSE"
+  ],
+  "icon": "./icon.svg",
+  "scripts": {
+    "build:client": "node scripts/build-client.mjs",
+    "check:client": "node scripts/build-client.mjs --check"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-locale"
+      ]
+    }
+  },
+  "engines": {
+    "dsh": "^0.4.0-alpha.1",
+    "node": ">=20"
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "india",
+    "indic",
+    "locales",
+    "localization",
+    "hindi",
+    "bengali",
+    "urdu",
+    "tamil",
+    "telugu",
+    "rtl",
+    "offline"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/srikanthlogic/dsh-india.git",
+    "directory": "plugins/locales"
+  },
+  "homepage": "https://github.com/srikanthlogic/dsh-india/tree/main/plugins/locales#readme"
+}
+

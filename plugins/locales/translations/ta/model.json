@@ -1,0 +1,27 @@
+{
+  "provider.account": "DeepSeek கணக்கு",
+  "command.label": "மாதிரி",
+  "command.description": "இந்த உரையாடலுக்கான மாதிரியைத் தேர்ந்தெடு",
+  "option.loadError": "பட்டியலை ஏற்ற முடியவில்லை: {message}",
+  "trigger.fallback": "மாதிரியைத் தேர்ந்தெடு",
+  "trigger.loading": "மாதிரிகளை ஏற்றுகிறது…",
+  "trigger.selectAria": "மாதிரியைத் தேர்ந்தெடு",
+  "trigger.team": "குழு",
+  "trigger.aria": "மாதிரியைத் தேர்ந்தெடு, தற்போதையது {model}",
+  "trigger.ariaEffort": "மாதிரியைத் தேர்ந்தெடு, தற்போதையது {model}, பகுத்தறிவு முயற்சி {effort}",
+  "menu.aria": "மாதிரி மற்றும் பகுத்தறிவு முயற்சி",
+  "menu.model": "மாதிரி",
+  "menu.effort": "முயற்சி",
+  "effort.providerDefault": "இயல்புநிலை",
+  "status.loading": "மாதிரிப் பட்டியலைப் புதுப்பிக்கிறது…",
+  "error.action": "மாதிரி செயல்பாடு தோல்வியடைந்தது: {message}",
+  "error.sessionInUse": "இந்த அமர்வு ஏற்கனவே பயன்பாட்டில் உள்ளது; வேறொரு இயங்கும் DSH நிகழ்வு (dsh web அல்லது டெஸ்க்டாப் செயலி போன்றது) அதைப் பயன்படுத்தக்கூடும். பிற இயங்கும் DSH நிகழ்வுகளை மூடி மீண்டும் முயற்சிக்கவும்.",
+  "action.reload": "மீண்டும் ஏற்று",
+  "warning.groupLoad": "{name} ஏற்ற முடியவில்லை: {message}",
+  "search.placeholder": "மாதிரிகளைத் தேடு…",
+  "search.clear": "தேடலை அழி",
+  "search.empty": "பொருந்தும் மாதிரிகள் இல்லை.",
+  "empty.models": "மாதிரிகள் எதுவும் கிடைக்கவில்லை.",
+  "empty.efforts": "இந்த மாதிரி பகுத்தறிவு முயற்சி நிலைகளை வழங்கவில்லை."
+}
+

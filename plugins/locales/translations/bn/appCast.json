@@ -1,0 +1,11 @@
+{
+  "active": "চলছে",
+  "close": "বন্ধ করুন {name}",
+  "failureCapture": "প্রিভিউ শুরু করা যায়নি",
+  "failureDisplay": "প্রিভিউ ছবিটি দেখানো যায়নি",
+  "failureScreenRecordingRequired": "উইন্ডো প্রিভিউ করার জন্য DSH কম্পিউটার ব্যবহারের স্ক্রিন রেকর্ডিং অনুমতি দিন",
+  "failureUnavailable": "এই ডেস্কটপে লাইভ প্রিভিউ উপলব্ধ নয়",
+  "openPermissions": "অনুমতি খুলুন",
+  "retry": "পুনরায় চেষ্টা করুন",
+  "title": "অ্যাপ্লিকেশন কাস্ট"
+}

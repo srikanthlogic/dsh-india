@@ -1,0 +1,12 @@
+{
+  "waiting": "ఆమోదం కోసం వేచి ఉంది",
+  "detail.aria": "ఆమోద వివరాలు",
+  "escalation": "సాధనం {toolName} ప్రత్యేక అమలును అభ్యర్థిస్తోంది",
+  "reject": "తిరస్కరించు",
+  "rejectCountdown": "తిరస్కరించు ({seconds}సె)",
+  "allow": "అనుమతించు",
+  "allowOnce": "ఒకసారి అనుమతించు",
+  "rememberChoice": "నా ఎంపికను గుర్తుంచుకో",
+  "rememberChoiceForApp": "ఈ యాప్ కోసం నా ఎంపికను గుర్తుంచుకో"
+}
+

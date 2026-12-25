@@ -1,0 +1,16 @@
+{
+  "dialog.close": "বন্ধ করুন",
+  "dialog.commandFailed": "সেশন এক্সপোর্ট শুরু করা যায়নি।",
+  "dialog.errorTitle": "সেশন এক্সপোর্ট ব্যর্থ হয়েছে",
+  "dialog.preparingDescription": "নির্বাচিত Session, এর উপ-Session গুলো এবং সংযুক্তি ফাইলগুলো সহ একটি ZIP তৈরি করা হচ্ছে।",
+  "dialog.preparingTitle": "সেশন এক্সপোর্ট করা হচ্ছে",
+  "dialog.session": "Session: {sessionId}",
+  "dialog.successDescription": "ব্রাউজার সেশন ZIP ডাউনলোড করছে।",
+  "dialog.successTitle": "সেশন ডাউনলোড শুরু হয়েছে",
+  "menu.copyMarkdown": "সেশনটি মার্কডাউন আকারে কপি করুন",
+  "menu.download": "সেশন লগ ডাউনলোড করুন",
+  "menu.feedback": "মতামত",
+  "toast.clipboardFailed": "ক্লিপবোর্ডে লেখা সম্ভব হয়নি। ক্লিপবোর্ডের অনুমতি পরীক্ষা করুন এবং আবার চেষ্টা করুন।",
+  "toast.copied": "সেশনটি মার্কডাউন আকারে কপি হয়েছে।",
+  "toast.preparationFailed": "কপি করার জন্য সেশনটি পড়া সম্ভব হয়নি। আবার চেষ্টা করুন।"
+}

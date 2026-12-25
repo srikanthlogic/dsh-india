@@ -89,6 +89,20 @@ plugins:
       - indic
     india_reason: "Offline transliteration across Indian scripts and romanization schemes, plus Indic/Urdu digit normalization."
 
+  - name: dsh-india-locales
+    origin: original
+    path: plugins/locales
+    category: india-languages
+    labels:
+      - verified
+      - original
+      - offline
+      - free
+      - open-source
+      - indic
+      - hindi
+    india_reason: "Adds Indic language choices to the DSH Web UI language picker: broad Hindi, Bengali and Urdu dictionaries (adapted from MIT dsh-locale-pack), initial Tamil/Telugu core translations, English fallback, and RTL direction for Urdu."
+
   # --- Aggregated (third-party) plugins, verified in an isolated profile ---
 
   - name: "@mimateinn/dsh-i18n"
