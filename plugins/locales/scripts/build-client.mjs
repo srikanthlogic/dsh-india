@@ -48,6 +48,21 @@ const FONT_SCRIPTS = [
     base: 'noto-sans-telugu',
     unicodeRange: 'U+0951-0952, U+0964-0965, U+0B83, U+0C00-0C7F, U+1CD5-1CD6, U+1CD8, U+1CDA, U+1CF2, U+200C-200D, U+25CC',
   },
+  {
+    language: 'gu',
+    base: 'noto-sans-gujarati',
+    unicodeRange: 'U+0951-0952, U+0964-0965, U+0A80-0AFF, U+200C-200D, U+25CC, U+A830-A839',
+  },
+  {
+    language: 'kn',
+    base: 'noto-sans-kannada',
+    unicodeRange: 'U+0951-0952, U+0964-0965, U+0B83, U+0C80-0CF3, U+1CD0, U+1CD2-1CD3, U+1CDA, U+1CF2, U+1CF4, U+200C-200D, U+25CC, U+A830-A835',
+  },
+  {
+    language: 'ml',
+    base: 'noto-sans-malayalam',
+    unicodeRange: 'U+0307, U+0323, U+0951-0952, U+0964-0965, U+0B83, U+0D00-0D7F, U+1CDA, U+1CF2, U+200C-200D, U+25CC',
+  },
 ]
 
 // Language picker order: Hindi first, then other Indic languages as their
@@ -58,6 +73,10 @@ export const LANGUAGES = [
   { id: 'ur', label: 'اردو', rtl: true },
   { id: 'ta', label: 'தமிழ்', rtl: false },
   { id: 'te', label: 'తెలుగు', rtl: false },
+  { id: 'mr', label: 'मराठी', rtl: false },
+  { id: 'gu', label: 'ગુજરાતી', rtl: false },
+  { id: 'kn', label: 'ಕನ್ನಡ', rtl: false },
+  { id: 'ml', label: 'മലയാളം', rtl: false },
 ]
 
 const NAMESPACE = /^[A-Za-z0-9][A-Za-z0-9._-]*$/u

@@ -1,0 +1,14 @@
+{
+  "phase.active": "തുടരുന്ന ലക്ഷ്യം",
+  "phase.active.disarmed": "നിഷ്ക്രിയ ലക്ഷ്യം",
+  "phase.paused": "താൽക്കാലികമായി നിർത്തിയ ലക്ഷ്യം",
+  "phase.blocked": "തടഞ്ഞ ലക്ഷ്യം",
+  "objective.aria": "ലക്ഷ്യ ഉദ്ദേശം",
+  "commandInput.aria": "കമാൻഡ് ഇൻപുട്ട്",
+  "action.save": "ലക്ഷ്യം സംരക്ഷിക്കുക",
+  "action.cancel": "എഡിറ്റ് റദ്ദാക്കുക",
+  "action.pause": "ലക്ഷ്യം താൽക്കാലികമായി നിർത്തുക",
+  "action.resume": "ലക്ഷ്യം തുടരുക",
+  "action.edit": "ലക്ഷ്യം എഡിറ്റ് ചെയ്യുക",
+  "action.clear": "ലക്ഷ്യം മായ്ക്കുക"
+}

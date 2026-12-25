@@ -1,0 +1,14 @@
+{
+  "phase.active": "ನಡೆಯುತ್ತಿರುವ ಗುರಿ",
+  "phase.active.disarmed": "ನಿಷ್ಕ್ರಿಯ ಗುರಿ",
+  "phase.paused": "ವಿರಾಮಗೊಳಿಸಿದ ಗುರಿ",
+  "phase.blocked": "ತಡೆಯಲಾದ ಗುರಿ",
+  "objective.aria": "ಗುರಿ ಉದ್ದೇಶ",
+  "commandInput.aria": "ಕಮಾಂಡ್ ಇನ್‌ಪುಟ್",
+  "action.save": "ಗುರಿ ಉಳಿಸಿ",
+  "action.cancel": "ಸಂಪಾದನೆ ರದ್ದುಮಾಡಿ",
+  "action.pause": "ಗುರಿ ವಿರಾಮಗೊಳಿಸಿ",
+  "action.resume": "ಗುರಿ ಮುಂದುವರಿಸಿ",
+  "action.edit": "ಗುರಿ ಸಂಪಾದಿಸಿ",
+  "action.clear": "ಗುರಿ ಅಳಿಸಿ"
+}

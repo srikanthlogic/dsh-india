@@ -1,0 +1,11 @@
+{
+  "waiting": "મંજૂરીની રાહમાં",
+  "detail.aria": "મંજૂરીની વિગતો",
+  "escalation": "સાધન {toolName} વિશેષાધિકારવાળી કામગીરીની વિનંતી કરે છે",
+  "reject": "નકારો",
+  "rejectCountdown": "નકારો ({seconds}s)",
+  "allow": "મંજૂરી આપો",
+  "allowOnce": "એક વાર મંજૂરી આપો",
+  "rememberChoice": "મારી પસંદગી યાદ રાખો",
+  "rememberChoiceForApp": "આ એપ માટે મારી પસંદગી યાદ રાખો"
+}

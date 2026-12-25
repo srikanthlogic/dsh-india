@@ -1,0 +1,11 @@
+{
+  "command": "કમાન્ડ",
+  "skill": "કૌશલ્યો",
+  "subagent": "સબએજન્ટ્સ",
+  "loading": "લોડ થઈ રહ્યું છે…",
+  "drill.aria": "ફોલ્ડર બ્રાઉઝ કરો",
+  "drill.hint": "ફોલ્ડર બ્રાઉઝ કરો",
+  "drill.key": "Tab",
+  "crumbs.aria": "ફોલ્ડર નેવિગેશન",
+  "suggestions.aria": "ટ્રિગર સૂચનો"
+}

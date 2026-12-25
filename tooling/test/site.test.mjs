@@ -345,7 +345,7 @@ test('buildSite requires built catalog data and complete page coverage before wr
 test('site styles declare the bundled OFL script webfonts on demand', () => {
   const css = readFileSync(join(REPO_ROOT, 'site', 'styles.css'), 'utf8')
   const faces = [...css.matchAll(/@font-face\s*\{([\s\S]*?)\}/gu)].map(match => match[1])
-  assert.equal(faces.length, 5)
+  assert.equal(faces.length, 8)
   const pluginFonts = new Map(Object.values(loadFonts()).map(font => [font.file, font]))
   const seen = new Set()
   for (const face of faces) {
@@ -369,7 +369,7 @@ test('site styles declare the bundled OFL script webfonts on demand', () => {
     const base = file.replace(/-[0-9a-f]{12}\.woff2$/u, '')
     assert.ok(existsSync(join(REPO_ROOT, 'site', 'fonts', 'licenses', `${base}-OFL.txt`)), `OFL license for ${file}`)
   }
-  assert.equal(seen.size, 5)
+  assert.equal(seen.size, 8)
   assert.ok(existsSync(join(REPO_ROOT, 'site', 'fonts', 'README.md')))
   assert.match(css, /:root \{[\s\S]*?font-family: "dsh-india-indic", system-ui/u)
   assert.match(css, /\.copy-row code \{[^}]*font-family: "dsh-india-indic", ui-monospace/u)

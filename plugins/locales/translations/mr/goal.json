@@ -1,0 +1,14 @@
+{
+  "phase.active": "चालू ध्येय",
+  "phase.active.disarmed": "निष्क्रिय ध्येय",
+  "phase.paused": "स्थगित ध्येय",
+  "phase.blocked": "अडलेले ध्येय",
+  "objective.aria": "ध्येय उद्दिष्ट",
+  "commandInput.aria": "कमांड इनपुट",
+  "action.save": "ध्येय जतन करा",
+  "action.cancel": "संपादन रद्द करा",
+  "action.pause": "ध्येय स्थगित करा",
+  "action.resume": "ध्येय पुन्हा सुरू करा",
+  "action.edit": "ध्येय संपादित करा",
+  "action.clear": "ध्येय साफ करा"
+}

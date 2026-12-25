@@ -1,0 +1,18 @@
+{
+  "chip.label": "ಯೋಜನೆ",
+  "preview.title": "ಯೋಜನೆ",
+  "preview.document": "ಯೋಜನೆ · Markdown",
+  "preview.action": "ತೆರೆಯಿರಿ",
+  "preview.open": "ಸೈಡ್‌ಬಾರ್‌ನಲ್ಲಿ ಯೋಜನೆ ತೆರೆಯಿರಿ",
+  "preview.full": "ಪೂರ್ಣ ಯೋಜನೆ ನೋಡಿ",
+  "preview.openNamed": "ಯೋಜನೆ ತೆರೆಯಿರಿ: {title}",
+  "preview.loading": "ಯೋಜನೆ ಲೋಡ್ ಆಗುತ್ತಿದೆ…",
+  "preview.failed": "ಯೋಜನೆ ಲೋಡ್ ಮಾಡಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ",
+  "preview.invalidAddress": "ಅಮಾನ್ಯ ಯೋಜನೆ ವಿಳಾಸ",
+  "preview.notFound": "ಈ ಯೋಜನೆ ಕಂಡುಬಂದಿಲ್ಲ",
+  "preview.unavailable": "ಯೋಜನೆ ಪೂರ್ವವೀಕ್ಷಣೆ ಲಭ್ಯವಿಲ್ಲ",
+  "preview.expired": "ಈ ತಾತ್ಕಾಲಿಕ ಯೋಜನೆ ಪೂರ್ವವೀಕ್ಷಣೆಯ ಅವಧಿ ಮುಗಿದಿದೆ. ಬಾಕಿ ಇರುವ ವಿಮರ್ಶೆ ಕಾರ್ಡ್‌ನಿಂದ ಅದನ್ನು ಮತ್ತೆ ತೆರೆಯಿರಿ.",
+  "chip.on.aria": "ಯೋಜನೆ ಮೋಡ್ ಆನ್ ಆಗಿದೆ, ಆಫ್ ಮಾಡಲು ಒತ್ತಿರಿ",
+  "chip.on.title": "ಯೋಜನೆ ಮೋಡ್ ಆನ್ ಆಗಿದೆ — ಆಫ್ ಮಾಡಲು ಕ್ಲಿಕ್ ಮಾಡಿ (/plan off)",
+  "chip.exitFailed": "ಯೋಜನೆ ಮೋಡ್‌ನಿಂದ ನಿರ್ಗಮಿಸಲು ವಿಫಲವಾಗಿದೆ"
+}

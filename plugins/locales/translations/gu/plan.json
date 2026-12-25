@@ -1,0 +1,18 @@
+{
+  "chip.label": "યોજના",
+  "preview.title": "યોજના",
+  "preview.document": "યોજના · Markdown",
+  "preview.action": "ખોલો",
+  "preview.open": "સાઇડબારમાં યોજના ખોલો",
+  "preview.full": "સંપૂર્ણ યોજના જુઓ",
+  "preview.openNamed": "યોજના ખોલો: {title}",
+  "preview.loading": "યોજના લોડ થઈ રહી છે…",
+  "preview.failed": "યોજના લોડ કરી શકાઈ નહીં",
+  "preview.invalidAddress": "અમાન્ય યોજના સરનામું",
+  "preview.notFound": "આ યોજના મળી નથી",
+  "preview.unavailable": "યોજના પૂર્વાવલોકન ઉપલબ્ધ નથી",
+  "preview.expired": "આ કામચલાઉ યોજના પૂર્વાવલોકન સમાપ્ત થયું છે. બાકી સમીક્ષા કાર્ડમાંથી તેને ફરી ખોલો.",
+  "chip.on.aria": "યોજના મોડ ચાલુ છે, બંધ કરવા માટે દબાવો",
+  "chip.on.title": "યોજના મોડ ચાલુ છે — બંધ કરવા ક્લિક કરો (/plan off)",
+  "chip.exitFailed": "યોજના મોડમાંથી બહાર નીકળવામાં નિષ્ફળ"
+}

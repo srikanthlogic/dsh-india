@@ -1,0 +1,18 @@
+{
+  "chip.label": "പ്ലാൻ",
+  "preview.title": "പ്ലാൻ",
+  "preview.document": "പ്ലാൻ · Markdown",
+  "preview.action": "തുറക്കുക",
+  "preview.open": "സൈഡ്ബാറിൽ പ്ലാൻ തുറക്കുക",
+  "preview.full": "പൂർണ്ണ പ്ലാൻ കാണുക",
+  "preview.openNamed": "പ്ലാൻ തുറക്കുക: {title}",
+  "preview.loading": "പ്ലാൻ ലോഡ് ചെയ്യുന്നു…",
+  "preview.failed": "പ്ലാൻ ലോഡ് ചെയ്യാൻ കഴിഞ്ഞില്ല",
+  "preview.invalidAddress": "അസാധുവായ പ്ലാൻ വിലാസം",
+  "preview.notFound": "ഈ പ്ലാൻ കണ്ടെത്തിയില്ല",
+  "preview.unavailable": "പ്ലാൻ പ്രിവ്യൂ ലഭ്യമല്ല",
+  "preview.expired": "ഈ താൽക്കാലിക പ്ലാൻ പ്രിവ്യൂ കാലാവധി കഴിഞ്ഞു. കാത്തിരിക്കുന്ന അവലോകന കാർഡിൽ നിന്ന് അത് വീണ്ടും തുറക്കുക.",
+  "chip.on.aria": "പ്ലാൻ മോഡ് ഓണാണ്, ഓഫ് ചെയ്യാൻ അമർത്തുക",
+  "chip.on.title": "പ്ലാൻ മോഡ് ഓണാണ് — ഓഫ് ചെയ്യാൻ ക്ലിക്ക് ചെയ്യുക (/plan off)",
+  "chip.exitFailed": "പ്ലാൻ മോഡിൽ നിന്ന് പുറത്തുകടക്കാൻ പരാജയപ്പെട്ടു"
+}

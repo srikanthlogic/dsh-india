@@ -1,0 +1,11 @@
+{
+  "waiting": "मंजुरीच्या प्रतीक्षेत",
+  "detail.aria": "मंजुरी तपशील",
+  "escalation": "साधन {toolName} विशेषाधिकारित अंमलबजावणीची विनंती करत आहे",
+  "reject": "नकार द्या",
+  "rejectCountdown": "नकार द्या ({seconds}s)",
+  "allow": "परवानगी द्या",
+  "allowOnce": "एकदाच परवानगी द्या",
+  "rememberChoice": "माझी निवड लक्षात ठेवा",
+  "rememberChoiceForApp": "या अॅपसाठी माझी निवड लक्षात ठेवा"
+}

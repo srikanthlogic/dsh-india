@@ -148,7 +148,7 @@ test('lib/client.js is generated from the committed translation files', () => {
 
 test('bundled script webfonts match their content revisions and package exports', () => {
   const fonts = loadFonts()
-  assert.deepEqual(Object.keys(fonts), ['hi', 'bn', 'ur', 'ta', 'te'])
+  assert.deepEqual(Object.keys(fonts), ['hi', 'bn', 'ur', 'ta', 'te', 'gu', 'kn', 'ml'])
   for (const [language, font] of Object.entries(fonts)) {
     assert.equal(font.family, 'dsh-india-indic')
     assert.equal(font.weight, '400 700')
@@ -181,8 +181,8 @@ test('bundled script webfonts are declared on demand and removed on disposal', (
   assert.equal(style.tagName, 'STYLE')
   assert.equal(style.id, 'dsh-india-locales-fonts')
   const css = style.textContent
-  assert.equal((css.match(/@font-face\{/gu) ?? []).length, 5)
-  for (const file of ['noto-sans-devanagari', 'noto-sans-bengali', 'noto-sans-arabic', 'noto-sans-tamil', 'noto-sans-telugu']) {
+  assert.equal((css.match(/@font-face\{/gu) ?? []).length, 8)
+  for (const file of ['noto-sans-devanagari', 'noto-sans-bengali', 'noto-sans-arabic', 'noto-sans-tamil', 'noto-sans-telugu', 'noto-sans-gujarati', 'noto-sans-kannada', 'noto-sans-malayalam']) {
     assert.match(css, new RegExp(`url\\("plugins/dsh-india-locales/assets/fonts/${file}-[0-9a-f]{12}\\.woff2"\\) format\\("woff2"\\)`, 'u'))
   }
   assert.match(css, /font-family:"dsh-india-indic";src:url\("plugins/u)
@@ -207,21 +207,47 @@ test('dictionary sources validate and keep expected coverage', () => {
   assert.deepEqual(counts.ur, { namespaces: 90, keys: 5626 })
   assert.deepEqual(counts.ta, { namespaces: 9, keys: 150 })
   assert.deepEqual(counts.te, { namespaces: 9, keys: 150 })
+  assert.deepEqual(counts.mr, { namespaces: 9, keys: 150 })
+  assert.deepEqual(counts.gu, { namespaces: 9, keys: 150 })
+  assert.deepEqual(counts.kn, { namespaces: 9, keys: 150 })
+  assert.deepEqual(counts.ml, { namespaces: 9, keys: 150 })
   assert.equal(data.hi.common.ok, 'OK')
   assert.equal(data.ta.common.ok, 'சரி')
   assert.equal(data.te['settings.locale']['language.title'], 'భాష')
+  assert.equal(data.mr['settings.locale']['language.title'], 'भाषा')
+  assert.equal(data.gu['settings.locale']['language.title'], 'ભાષા')
+  assert.equal(data.kn['settings.locale']['language.title'], 'ಭಾಷೆ')
+  assert.equal(data.ml['settings.locale']['language.title'], 'ഭാഷ')
   for (const namespace of ['common', 'settings.locale', 'sidebar', 'command', 'approval', 'slash.menu', 'goal', 'plan', 'model']) {
-    assert.ok(data.ta[namespace], `ta/${namespace} is missing`)
-    assert.ok(data.te[namespace], `te/${namespace} is missing`)
+    for (const language of ['ta', 'te', 'mr', 'gu', 'kn', 'ml']) {
+      assert.ok(data[language][namespace], `${language}/${namespace} is missing`)
+    }
   }
   // Slash-command tokens are parsed literally and must stay English.
   for (const token of ['goal', 'plan', 'feedback', 'compact', 'permission', 'export']) {
-    assert.equal(data.ta.command[`token.${token}`], token)
-    assert.equal(data.te.command[`token.${token}`], token)
+    for (const language of ['ta', 'te', 'mr', 'gu', 'kn', 'ml']) {
+      assert.equal(data[language].command[`token.${token}`], token, `${language} token.${token}`)
+    }
   }
 })
 
-test('client module registers the five languages and their dictionaries', () => {
+test('core translations keep matching keys and placeholders across languages', () => {
+  const { data } = loadTranslations()
+  const core = ['ta', 'te', 'mr', 'gu', 'kn', 'ml']
+  const namespaces = Object.keys(data.ta).sort()
+  const placeholders = text => (text.match(/\{[^}]+\}/gu) ?? []).sort()
+  for (const language of core) {
+    assert.deepEqual(Object.keys(data[language]).sort(), namespaces, `${language} namespaces`)
+    for (const namespace of namespaces) {
+      assert.deepEqual(Object.keys(data[language][namespace]).sort(), Object.keys(data.ta[namespace]).sort(), `${language}/${namespace} keys`)
+      for (const key of Object.keys(data.ta[namespace])) {
+        assert.deepEqual(placeholders(data[language][namespace][key]), placeholders(data.ta[namespace][key]), `${language}/${namespace}:${key} placeholders`)
+      }
+    }
+  }
+})
+
+test('client module registers the nine languages and their dictionaries', () => {
   const { exports, required, flushTimers } = loadClient()
   assert.deepEqual(Array.from(exports.inject), ['locale'])
   assert.equal(exports.name, 'dsh-india-locales')
@@ -230,20 +256,28 @@ test('client module registers the five languages and their dictionaries', () => 
   const locale = new FakeLocale()
   const { ctx, dispose } = fakeContext(locale)
   exports.apply(ctx)
-  assert.deepEqual([...locale.languages.keys()], ['en', 'zh', 'hi', 'bn', 'ur', 'ta', 'te'])
+  assert.deepEqual([...locale.languages.keys()], ['en', 'zh', 'hi', 'bn', 'ur', 'ta', 'te', 'mr', 'gu', 'kn', 'ml'])
   assert.equal(locale.languages.get('hi').label, 'हिन्दी')
   assert.equal(locale.languages.get('ta').label, 'தமிழ்')
   assert.equal(locale.languages.get('te').label, 'తెలుగు')
+  assert.equal(locale.languages.get('mr').label, 'मराठी')
+  assert.equal(locale.languages.get('gu').label, 'ગુજરાતી')
+  assert.equal(locale.languages.get('kn').label, 'ಕನ್ನಡ')
+  assert.equal(locale.languages.get('ml').label, 'മലയാളം')
   for (const language of locale.languages.values()) {
     if (language.id !== 'en') assert.equal(language.fallback, 'en')
   }
   // Dictionaries arrive in deferred chunks rather than during activation.
   assert.equal(locale.dictionaries.size, 0)
   const chunks = flushTimers()
-  assert.equal(chunks, Math.ceil((3 * 90 + 2 * 9) / 12))
-  assert.equal(locale.dictionaries.size, 3 * 90 + 2 * 9)
+  assert.equal(chunks, Math.ceil((3 * 90 + 6 * 9) / 12))
+  assert.equal(locale.dictionaries.size, 3 * 90 + 6 * 9)
   assert.equal(locale.dictionaries.get('common\0hi').ok, 'OK')
   assert.equal(locale.dictionaries.get('common\0ta').ok, 'சரி')
+  assert.equal(locale.dictionaries.get('common\0mr').ok, 'ठीक आहे')
+  assert.equal(locale.dictionaries.get('common\0gu').ok, 'બરાબર')
+  assert.equal(locale.dictionaries.get('common\0kn').ok, 'ಸರಿ')
+  assert.equal(locale.dictionaries.get('common\0ml').ok, 'ശരി')
   assert.equal(locale.dictionaries.get('model\0te')['menu.model'], 'మోడల్')
   assert.equal(locale.dictionaries.get('common\0en'), undefined)
   assert.equal(locale.dictionaries.get('common\0zh'), undefined)
@@ -285,7 +319,7 @@ test('a language owned by another locale pack is skipped without breaking the ot
   assert.equal(locale.languages.get('hi').label, 'Other Hindi')
   assert.equal(locale.dictionaries.get('common\0hi'), otherCommon)
   assert.ok(warnings.some(line => line.includes('language hi is already registered')))
-  for (const id of ['bn', 'ur', 'ta', 'te']) assert.ok(locale.languages.has(id), id)
+  for (const id of ['bn', 'ur', 'ta', 'te', 'mr', 'gu', 'kn', 'ml']) assert.ok(locale.languages.has(id), id)
   assert.ok(locale.dictionaries.has('common\0ta'))
   // No partial hi dictionary registrations from this pack.
   for (const key of locale.dictionaries.keys()) assert.equal(key.endsWith('\0hi'), key === 'common\0hi')

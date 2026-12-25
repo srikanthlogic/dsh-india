@@ -1,0 +1,12 @@
+{
+  "panels.unpinTooltip": "ഇടത് സൈഡ്ബാറിൽ നിന്ന് അൺപിൻ ചെയ്യുക",
+  "panels.unpin": "{name} സൈഡ്ബാറിൽ നിന്ന് അൺപിൻ ചെയ്യുക",
+  "session.new": "പുതിയ സെഷൻ",
+  "session.new.label": "പുതിയ സെഷൻ",
+  "toggle.open": "സൈഡ്ബാർ തുറക്കുക",
+  "toggle.collapse": "സൈഡ്ബാർ ചുരുക്കുക",
+  "panels.label": "ആഗോള പാനലുകൾ",
+  "navigation.label": "നാവിഗേഷൻ",
+  "panels.more": "കൂടുതൽ",
+  "version.copied": "പതിപ്പ് പകർത്തി"
+}

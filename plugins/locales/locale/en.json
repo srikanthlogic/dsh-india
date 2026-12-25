@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "Indic locales",
-    "description": "Adds Hindi, Bengali, Urdu, Tamil and Telugu to the DSH Web UI language picker: broad 5,626-entry Hindi/Bengali/Urdu dictionaries (adapted from MIT-licensed dsh-locale-pack), core Tamil/Telugu UI strings, English fallback for missing keys, RTL text direction for Urdu, and bundled OFL script webfonts loaded only when their glyphs are shown. No external network requests."
+    "description": "Adds Hindi, Bengali, Urdu, Tamil, Telugu, Marathi, Gujarati, Kannada and Malayalam to the DSH Web UI language picker: broad 5,626-entry Hindi/Bengali/Urdu dictionaries (adapted from MIT-licensed dsh-locale-pack), initial core Tamil/Telugu/Marathi/Gujarati/Kannada/Malayalam UI strings, English fallback for missing keys, RTL text direction for Urdu, and bundled OFL script webfonts loaded only when their glyphs are shown. No external network requests."
   }
 }
