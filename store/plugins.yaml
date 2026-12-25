@@ -103,6 +103,19 @@ plugins:
       - hindi
     india_reason: "Adds Indic language choices to the DSH Web UI language picker: broad Hindi, Bengali and Urdu dictionaries (adapted from MIT dsh-locale-pack), initial Tamil/Telugu core translations, English fallback, and RTL direction for Urdu."
 
+  - name: dsh-india-aiwatchdog
+    origin: original
+    path: plugins/aiwatchdog
+    category: india-data
+    labels:
+      - verified
+      - original
+      - network
+      - free
+      - open-source
+    india_reason: "Read-only DSH tools over the public API of AI Watchdogs India (aiwatchdogs.in), an open civic-audit project on Indian public spending: audit projects, task queues, findings, contributor leaderboards, live swarm telemetry, the retraction ledger and Markdown pages. Unofficial; no credentials and no writes."
+    verification: "2026-12-25: 26 offline unit/tool tests pass (argument validation, URL building, mappings, renderers, output-schema conformance, GET-only request metadata, error paths), and all nine tools were exercised against the live aiwatchdogs.in public API with output-schema validation."
+
   # --- Aggregated (third-party) plugins, verified in an isolated profile ---
 
   - name: "@mimateinn/dsh-i18n"

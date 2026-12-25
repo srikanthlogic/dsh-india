@@ -1,0 +1,54 @@
+{
+  "name": "dsh-india-aiwatchdog",
+  "version": "0.1.0",
+  "description": "Read-only tools for AI Watchdogs India (aiwatchdogs.in), an open civic-audit project: browse public audit projects, task queues, findings, contributor leaderboards, live swarm telemetry, the retraction ledger, and Markdown pages over its public read-only API. Unofficial; no credentials and no writes.",
+  "license": "MIT",
+  "author": "dsh-india contributors",
+  "type": "module",
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "lib",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md",
+    "LICENSE"
+  ],
+  "icon": "./icon.svg",
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "engines": {
+    "dsh": "^0.4.0-alpha.1",
+    "node": ">=20"
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "india",
+    "ai-watchdogs",
+    "aiwatchdogs",
+    "civic-audit",
+    "public-spending",
+    "accountability",
+    "transparency",
+    "open-data",
+    "read-only"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/srikanthlogic/dsh-india.git",
+    "directory": "plugins/aiwatchdog"
+  },
+  "homepage": "https://github.com/srikanthlogic/dsh-india/tree/main/plugins/aiwatchdog#readme"
+}

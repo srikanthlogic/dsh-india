@@ -37,8 +37,11 @@ dsh plugin --profile web add "git+https://github.com/srikanthlogic/dsh-india.git
 | `dsh-india-upi` | Build and parse `upi://pay` deep links and QR payloads; format only, no payment initiation or PIN handling. | None |
 | `dsh-india-translit` | Transliterate across Indian scripts and romanization schemes (WASM engine), and normalize Indic/Urdu digits to ASCII. | None |
 | `dsh-india-locales` | Adds Hindi, Bengali, Urdu, Tamil and Telugu to the Web UI language picker: broad 5,626-entry Hindi/Bengali/Urdu dictionaries (adapted from MIT `dsh-locale-pack`; 5,097 keys match DSH 0.4.0-alpha.1) plus initial core Tamil/Telugu translations, with English fallback and RTL direction for Urdu. | None |
+| `dsh-india-aiwatchdog` | Read-only tools for [AI Watchdogs India](https://aiwatchdogs.in): public audit projects, task queues, findings, contributor leaderboards, live swarm telemetry, retraction ledger and Markdown pages over its public read-only API. Unofficial; no credentials and no writes. | `aiwatchdogs.in` public read-only API |
 
 `dsh-india-locales` bundles Hindi, Bengali and Urdu dictionaries adapted from MIT-licensed `dsh-locale-pack` 0.11.2 (attribution in [its notices](plugins/locales/THIRD_PARTY_NOTICES.md)); its Tamil/Telugu core translations are original to this repository and not native-reviewed. It is a browser UI plugin: module behavior is unit-tested and install/boot was checked, but rendered language switching remains unverified. The other 17 Scheduled Languages of India are planned as dictionaries become available.
+
+`dsh-india-aiwatchdog` exposes nine read-only DSH tools over the public unauthenticated API and Markdown pages of AI Watchdogs India (`aiwatchdogs.in`), an open MIT civic-audit project on Indian public spending. It is unofficial and not affiliated with that project; it never joins the swarm, submits tasks or files RTIs. Findings are audit leads, not accusations: verify the cited official sources.
 
 ## Aggregated plugins (verified in an isolated profile)
 
