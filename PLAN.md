@@ -1,8 +1,10 @@
 # India-DSH — India-specific DSH Plugin Index Store
 
-**Status:** Draft plan for approval (2026-12-25)
+**Status:** Approved — implementation in progress (updated 2026-12-25)
 **Workspace:** `/data/home/India-DSH`
 **Target runtime:** DSH 0.4.0-alpha.1 (installed); index format 1
+
+**Locked decisions (2026-12-25):** store name **dsh-india**; **GitHub Pages** hosting via Actions; **all Indic languages** as available; credentialed providers in scope but deferred to later releases (not testable here yet); offline Aadhaar eKYC, DigiLocker and PII redaction in scope; **MIT** license. Aggregation stays India-relevant only with the `general-utilities` exception unless changed.
 
 ## 1. Objective
 
@@ -198,14 +200,22 @@ Ongoing: scheduled refresh, DSH release compatibility, security review, communit
 - Catalog growth: 10+ vetted entries by M1; 5 original plugins by M2; languages pack by M3.
 - Zero high-severity security incidents; broken/stale entries removed within 7 days.
 
-## 11. Decisions needed from you
+## 11. Locked decisions (2026-12-25)
 
-1. **Name / domain / npm scope** (e.g. `@india-dsh` or `@bharat-dsh`) and who owns npm org + hosting accounts.
-2. **Hosting budget/provider** — primary India-reachable CDN/object store (plus GitHub Pages mirror), or start with GitHub Pages/jsDelivr only?
-3. **First Indic languages** — Hindi plus which: Tamil, Telugu, Bengali, Marathi, Gujarati, Kannada, Malayalam, Punjabi, Odia, Assamese?
-4. **Credentialed providers** — do we allow user-supplied keys for Bhashini, a rail/PNR API provider, market data? Any paid API budget?
-5. **Scope boundary** — is offline Aadhaar eKYC / DigiLocker / PII redaction in scope now, or deferred?
-6. **Aggregation scope** — India-relevant plugins only (with a `general-utilities` exception), or list all useful DSH plugins alongside?
-7. **License choice** for our code/data (MIT vs Apache-2.0) and legal/entity owner for the store.
+1. **Name:** `dsh-india` — store, repository, and original package prefix `dsh-india-*`. Repository assumed `srikanthlogic/dsh-india` (from the local GitHub account); change `store/store.yaml` if it differs when pushed.
+2. **Hosting:** GitHub Pages deployed by GitHub Actions. Index URL `https://srikanthlogic.github.io/dsh-india/index.json` until the owner/repo changes.
+3. **Languages:** all Indic languages as available — Hindi first plus all 22 scheduled languages where quality translation sources can be credited; missing strings fall back to English.
+4. **Credentialed providers:** Bhashini, railway/PNR provider APIs and market-data providers are in scope for later releases; they cannot be tested in this environment yet, so they stay out of the index until a release is verified.
+5. **Sensitive tools:** in scope — offline Aadhaar eKYC XML verifier, DigiLocker through an approved provider, and Indian PII redaction, each after legal/security review.
+6. **Aggregation scope:** India-relevant entries only, with a `general-utilities` exception for plugins that clearly help Indian users (proposed default, not contradicted).
+7. **License:** MIT for the store and original plugins; third-party data/libraries keep their licenses.
 
-Once these are confirmed, start with M0.
+## 12. Implementation status (2026-12-25)
+
+- **M0 done:** Git repository initialized; `store/store.yaml`, `store/plugins.yaml`, `store/sources.yaml`; official validator pinned; generated index validated; static catalog site and GitHub Pages workflow added.
+- **M2 started:** two original offline plugins built, tested and built into the index:
+  - `dsh-india-ids` — `india_id_validate`, `india_id_mask` (Aadhaar/PAN/GSTIN/IFSC/UPI VPA/PIN/mobile).
+  - `dsh-india-money` — `india_format_inr`, `india_amount_in_words`, `india_gst_split`, `india_fiscal_period`.
+- **Verification so far:** 14 unit/tool-registration tests pass; generated index passes the official format-1 validator; both plugins installed in a disposable DSH profile, composed into the profile config, and the temp profile booted on localhost without errors.
+- **Pending / not yet verified:** GitHub push and Pages publication (local `gh` token is invalid; npm is not logged in); rendered catalog/card/icon checks in a browser; aggregation pipeline; `pincode`, `upi`, `translit` plugins; Indic locale pack; later-phase credentialed and sensitive plugins.
+- **Next up:** aggregator + relevance filter (M1), then the remaining offline originals (`pincode`, `upi`, `translit`) and the Indic locale pack.
