@@ -110,6 +110,7 @@ Before building the index, commit changes to `plugins/`: original versions are p
 - GitHub Pages uses **Source: GitHub Actions** (`build_type=workflow`).
 - Pushing to `main` runs `.github/workflows/pages.yml`: install, test, build, validate, upload `dist/` as the Pages artifact, deploy.
 - Initial publication verified 2026-12-25: the workflow run succeeded; the live site, `index.json`, `catalog.json` and icons returned HTTP 200; the live index was accepted by the official format-1 validator; and the published commit-pinned git spec for `dsh-india-locales` installed in a fresh profile and booted with a clean log.
+- Per-plugin pages verified live 2026-12-25: all 10 `/plugins/<slug>/` pages, `plugin-pages.json`, `styles.css` and `app.js` returned HTTP 200; each live page matched the local build output; and the index plugin pins were unchanged. Browser-rendered checks (card links, layout) remain unverified.
 - The workflow also supports manual dispatch; the weekly schedule rebuilds the index and site from the curated list. Aggregation is a manual review step (`npm run aggregate`) rather than an automatic publisher, because every candidate needs human verification.
 
 ## Contributing and security
