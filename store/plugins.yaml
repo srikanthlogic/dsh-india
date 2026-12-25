@@ -169,3 +169,41 @@ plugins:
       - hindi
     india_reason: "Lets users read the rendered DSH Web UI in Indian languages through their own model route; a broadly useful general utility."
     verification: "2026-12-25: installed dsh-translate@0.4.0 in fresh isolated DSH 0.4.0-alpha.1 web profiles; --dump-config shows the perrylink-translate row; web server booted cleanly on Node 22.23.3 and on its declared line Node 24.24.0. Browser translation flow was not exercised (needs a live model route)."
+
+  - name: dsh-locale-pack
+    origin: aggregated
+    version: "0.11.2"
+    publishTimestamp: 1798057571
+    category: general-utilities
+    labels:
+      - aggregated
+      - verified
+      - offline
+      - free
+      - open-source
+      - indic
+      - hindi
+    title:
+      en: "dsh-locale-pack — 23 Web UI languages including Hindi"
+      hi: "dsh-locale-pack — हिन्दी सहित 23 Web UI भाषाएँ"
+    description:
+      en: "Adds 23 languages to the DeepSeek Harness Web UI language picker—including Hindi, Bengali and Urdu—with 5,626 translated entries across 90 namespaces per language and English fallback for missing keys. Overlaps dsh-india-locales on Hindi, Bengali and Urdu; use one locale pack per language."
+      hi: "DeepSeek Harness Web UI की भाषा सूची में हिन्दी, बांग्ला और उर्दू सहित 23 भाषाएँ जोड़ता है—प्रत्येक भाषा में 90 नेमस्पेस और 5,626 अनूदित प्रविष्टियाँ, अनुपलब्ध कुंजियों के लिए अंग्रेज़ी फ़ॉलबैक। हिन्दी, बांग्ला और उर्दू पर dsh-india-locales से मेल खाता है; हर भाषा के लिए एक लोकल पैक चुनें।"
+    author: "trueleesh"
+    homepage: "https://github.com/sayho-pm/dsh-locale-pack#readme"
+    repository: "https://github.com/sayho-pm/dsh-locale-pack"
+    enginesDsh: ">=0.2.0-rc.1"
+    keywords:
+      - dsh
+      - dsh-plugin
+      - deepseek-harness
+      - india
+      - languages
+      - locale-pack
+      - localization
+      - hindi
+      - bengali
+      - urdu
+      - offline
+    india_reason: "Includes full Hindi, Bengali and Urdu UI dictionaries (90 namespaces, 5,626 entries each) among 23 languages, helping Indian users read the DSH Web UI; a broadly useful general utility."
+    verification: "2026-12-25: dsh-locale-pack@0.11.2 (MIT; npm maintainer trueleesh; repository sayho-pm/dsh-locale-pack) inspected from the registry tarball. Static scan of lib/client.js found no fetch/XHR/WebSocket/sendBeacon/eval/new Function/child_process and no network URLs; its DOM use only injects a local font style tag, and localStorage appears only in translated strings. Installed in a fresh isolated DSH 0.4.0-alpha.1 web profile (dsh plugin add dsh-locale-pack@0.11.2), --dump-config showed the locale-pack row, and the web server booted cleanly. Upstream declares a non-standard dsh.engines.dsh range (>=0.2.0-rc.1) instead of engines.dsh and has no top-level engines; this entry records that intended range, verified here only on DSH 0.4.0-alpha.1. Hindi/Bengali/Urdu coverage was measured against the 0.4.0-alpha.1 English baseline (5,097 of 5,626 keys current). Browser language switching, RTL layout and duplicate coexistence with dsh-india-locales were not exercised in a browser."

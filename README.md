@@ -48,6 +48,7 @@ Each entry is a pinned third-party npm version. Verified here means we inspected
 |---|---|---|---|
 | `@mimateinn/dsh-i18n` | 0.2.1 | Adds 20 Web UI locales including Hindi (715 strings each), with English fallback and optional auto-translation of longer English text through the configured model route. | MIT. Pinned to 0.2.1 because newer 0.2.x releases declare DSH peer ranges that reject 0.4.0-alpha.1. The Hindi dictionary is present and the host booted cleanly; Hindi rendering and auto-translation were not exercised in a browser. Labeled `network` because auto-translation calls your model. |
 | `dsh-translate` | 0.4.0 | Display-layer translation of rendered DSH Web UI prose into a target language (for example an Indian language) using your own model route; keeps code, commands, paths, identifiers and numbers intact, with a local cache. | Apache-2.0, listed under the `general-utilities` exception. Declares Node >=24.9; install/`--dump-config`/boot verified on Node 24.24.0 and boot also checked on Node 22.23.3. The translation flow itself needs a live model route and browser and was not exercised. |
+| `dsh-locale-pack` | 0.11.2 | Adds 23 Web UI languages including Hindi, Bengali and Urdu; 90 namespaces and 5,626 entries per language, with English fallback for missing keys. | MIT, listed under the `general-utilities` exception. Static scan found no network calls; install/`--dump-config`/boot verified in an isolated profile. Overlaps `dsh-india-locales` on Hindi/Bengali/Urdu: both packs tolerate duplicate registrations, but use one pack per language to control which dictionary wins. Upstream declares compatibility in a non-standard `dsh.engines.dsh` field; this entry records `>=0.2.0-rc.1`, verified here only on 0.4.0-alpha.1. Browser language switching and RTL layout were not exercised. |
 
 Credentialed connectors and sensitive tools follow the [PLAN.md](PLAN.md) roadmap.
 
@@ -59,7 +60,7 @@ Credentialed connectors and sensitive tools follow the [PLAN.md](PLAN.md) roadma
 - Labels describe behavior: `offline`, `network`, `needs-api-key`, `local-only`, `sensitive`, etc.
 - Excluded: unresolvable versions, incompatible versions, missing/forbidden licenses, install scripts or obfuscated code that fails review, telemetry by default, official-looking names or emblems.
 
-India relevance is required; a `general-utilities` category is reserved for broadly useful plugins that clearly help Indian users. Aggregation is intentionally small: the community catalog's India-specific plugins are effectively absent and most older locale plugins are pinned to pre-0.4 DSH ranges.
+India relevance is required; a `general-utilities` category is reserved for broadly useful plugins that clearly help Indian users. Aggregation is intentionally small: the community catalog's India-specific plugins are effectively absent and most older locale plugins are pinned to pre-0.4 DSH ranges. Two of the three verified aggregated plugins (`dsh-translate` and the newer `dsh-locale-pack`) were found through live npm search after the pinned catalog snapshot.
 
 ## Repository layout
 

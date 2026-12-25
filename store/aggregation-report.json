@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-25T06:11:45.354Z",
+  "generatedAt": "2026-12-25T07:15:20.471Z",
   "testedDsh": "0.4.0-alpha.1",
   "catalog": {
     "source": "awesome-dsh-plugin",
@@ -11,8 +11,8 @@
     "catalogEntries": 17144,
     "matched": 2,
     "rejected": 1,
-    "candidates": 2,
-    "compatible": 2
+    "candidates": 3,
+    "compatible": 3
   },
   "candidates": [
     {
@@ -37,6 +37,35 @@
         "compatibleVersion": "0.2.1",
         "compatibleRequirement": "@deepseek-ai/dsh-llm >=0.1.0-rc.2; @deepseek-ai/dsh-client-locale >=0.1.0-rc.6",
         "compatibleCompatibilityKind": "peerDependencies",
+        "dshBundle": true,
+        "license": "MIT",
+        "installScripts": [],
+        "deprecated": false,
+        "licenseAllowed": true,
+        "installableOnTestedDsh": true
+      }
+    },
+    {
+      "name": "dsh-locale-pack",
+      "repoName": "dsh-locale-pack",
+      "title": "dsh-locale-pack",
+      "source": "watchlist",
+      "themes": [
+        "languages"
+      ],
+      "terms": [],
+      "description": null,
+      "repo": null,
+      "catalogCategory": null,
+      "reason": "23-language UI pack whose dictionaries include complete Hindi, Bengali and Urdu (5,626 entries across 90 namespaces per language); discovered by live npm registry search after the catalog snapshot, install/boot verified in an isolated profile. General-utilities exception; overlaps dsh-india-locales on hi/bn/ur.",
+      "analysis": {
+        "latestVersion": "0.11.2",
+        "latestCompatible": true,
+        "latestRequirement": null,
+        "latestCompatibilityKind": "none",
+        "compatibleVersion": "0.11.2",
+        "compatibleRequirement": null,
+        "compatibleCompatibilityKind": "none",
         "dshBundle": true,
         "license": "MIT",
         "installScripts": [],

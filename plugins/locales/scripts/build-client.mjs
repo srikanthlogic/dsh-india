@@ -137,19 +137,53 @@ window.__ModuleLoader__.load({
         }, "dsh-india-locales: language " + language.id);
       }
 
+      // Register dictionaries in deferred chunks: the Web client has a finite
+      // activation budget, and hundreds of synchronous locale.register() calls
+      // starve the boot (other built-in language packs then abort). Deferred
+      // registration still completes within a few event-loop turns.
+      const queue = [];
       for (const [languageId, namespaces] of Object.entries(DICTIONARIES)) {
         if (skipped.has(languageId)) continue;
         for (const [namespace, dictionary] of Object.entries(namespaces)) {
-          ctx.effect(() => {
-            try {
-              return locale.register(namespace, languageId, dictionary);
-            } catch (error) {
-              console.warn("[dsh-india-locales] cannot register " + languageId + "/" + namespace + ": " + errorText(error));
-              return () => {};
-            }
-          }, "dsh-india-locales: " + languageId + "/" + namespace);
+          queue.push([languageId, namespace, dictionary]);
         }
       }
+      const registered = [];
+      let stopped = false;
+      let timer;
+      const drain = () => {
+        timer = undefined;
+        if (stopped) return;
+        for (let count = 0; count < 12 && queue.length > 0; count += 1) {
+          const [languageId, namespace, dictionary] = queue.shift();
+          if (skipped.has(languageId)) continue;
+          try {
+            registered.push(locale.register(namespace, languageId, dictionary));
+          } catch (error) {
+            console.warn("[dsh-india-locales] cannot register " + languageId + "/" + namespace + ": " + errorText(error));
+          }
+        }
+        if (!stopped && queue.length > 0) timer = setTimeout(drain, 0);
+      };
+      ctx.effect(() => {
+        timer = setTimeout(drain, 0);
+        return () => {
+          stopped = true;
+          if (timer !== undefined) {
+            clearTimeout(timer);
+            timer = undefined;
+          }
+          while (registered.length > 0) {
+            const dispose = registered.pop();
+            if (typeof dispose !== "function") continue;
+            try {
+              dispose();
+            } catch (error) {
+              console.warn("[dsh-india-locales] cannot dispose dictionary: " + errorText(error));
+            }
+          }
+        };
+      }, "dsh-india-locales: dictionary registration");
 
       ctx.effect(() => {
         if (typeof document === "undefined" || document.documentElement === null) return () => {};

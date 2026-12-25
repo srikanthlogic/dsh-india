@@ -15,17 +15,39 @@ function loadClient() {
   let definition
   const document = { documentElement: { dir: '', lang: '' } }
   const warnings = []
+  const timers = new Map()
+  let nextTimerId = 1
+  const flushTimers = () => {
+    let count = 0
+    while (timers.size > 0) {
+      const [id, timer] = timers.entries().next().value
+      timers.delete(id)
+      timer.callback()
+      count += 1
+      if (count > 1000) throw new Error('timer loop did not settle')
+    }
+    return count
+  }
   const sandbox = {
     window: { __ModuleLoader__: { load(value) { definition = value } } },
     document,
     console: { warn: (...parts) => warnings.push(parts.join(' ')) },
+    setTimeout(callback) {
+      const id = nextTimerId
+      nextTimerId += 1
+      timers.set(id, { callback })
+      return id
+    },
+    clearTimeout(id) {
+      timers.delete(id)
+    },
   }
   createContext(sandbox)
   runInContext(readFileSync(CLIENT, 'utf8'), sandbox, { timeout: 5000 })
   assert.equal(definition.id, 'dsh-india-locales')
   const required = []
   const exports = definition.factory(id => { required.push(id); throw new Error(`unexpected require ${id}`) })
-  return { exports, definition, document, warnings, required }
+  return { exports, definition, document, warnings, required, timers, flushTimers }
 }
 
 class FakeLocale {
@@ -124,7 +146,7 @@ test('dictionary sources validate and keep expected coverage', () => {
 })
 
 test('client module registers the five languages and their dictionaries', () => {
-  const { exports, required } = loadClient()
+  const { exports, required, flushTimers } = loadClient()
   assert.deepEqual(Array.from(exports.inject), ['locale'])
   assert.equal(exports.name, 'dsh-india-locales')
   assert.deepEqual(required, [])
@@ -139,6 +161,10 @@ test('client module registers the five languages and their dictionaries', () => 
   for (const language of locale.languages.values()) {
     if (language.id !== 'en') assert.equal(language.fallback, 'en')
   }
+  // Dictionaries arrive in deferred chunks rather than during activation.
+  assert.equal(locale.dictionaries.size, 0)
+  const chunks = flushTimers()
+  assert.equal(chunks, Math.ceil((3 * 90 + 2 * 9) / 12))
   assert.equal(locale.dictionaries.size, 3 * 90 + 2 * 9)
   assert.equal(locale.dictionaries.get('common\0hi').ok, 'OK')
   assert.equal(locale.dictionaries.get('common\0ta').ok, 'சரி')
@@ -151,7 +177,7 @@ test('client module registers the five languages and their dictionaries', () => 
 })
 
 test('document direction follows the active locale, including RTL and cleanup', () => {
-  const { exports, document } = loadClient()
+  const { exports, document, timers } = loadClient()
   const locale = new FakeLocale()
   const { ctx, dispose } = fakeContext(locale)
   exports.apply(ctx)
@@ -168,16 +194,18 @@ test('document direction follows the active locale, including RTL and cleanup', 
   dispose()
   assert.equal(locale.listeners.size, 0)
   assert.equal(document.documentElement.dir, '')
+  assert.equal(timers.size, 0)
 })
 
 test('a language owned by another locale pack is skipped without breaking the others', () => {
-  const { exports, warnings } = loadClient()
+  const { exports, warnings, flushTimers } = loadClient()
   const locale = new FakeLocale()
   const otherCommon = { ok: 'other' }
   locale.languages.set('hi', { id: 'hi', label: 'Other Hindi', fallback: 'en' })
   locale.dictionaries.set('common\0hi', otherCommon)
   const { ctx } = fakeContext(locale)
   assert.doesNotThrow(() => exports.apply(ctx))
+  flushTimers()
   assert.equal(locale.languages.get('hi').label, 'Other Hindi')
   assert.equal(locale.dictionaries.get('common\0hi'), otherCommon)
   assert.ok(warnings.some(line => line.includes('language hi is already registered')))
@@ -187,9 +215,28 @@ test('a language owned by another locale pack is skipped without breaking the ot
   for (const key of locale.dictionaries.keys()) assert.equal(key.endsWith('\0hi'), key === 'common\0hi')
 })
 
-test('apply degrades cleanly when the locale service is absent', () => {
-  const { exports, warnings } = loadClient()
-  assert.doesNotThrow(() => exports.apply({ effect() {} }))
-  assert.ok(warnings.some(line => line.includes('locale service is unavailable')))
+test('dictionary registration is chunked and cleanup stops pending work', () => {
+  const { exports, timers, warnings } = loadClient()
+  const locale = new FakeLocale()
+  const { ctx, dispose } = fakeContext(locale)
+  exports.apply(ctx)
+  assert.equal(timers.size, 1)
+  assert.equal(locale.dictionaries.size, 0)
+  const [id, timer] = timers.entries().next().value
+  timers.delete(id)
+  timer.callback()
+  assert.equal(locale.dictionaries.size, 12)
+  assert.equal(timers.size, 1)
+  dispose()
+  assert.equal(timers.size, 0)
+  assert.equal(locale.dictionaries.size, 0)
+  assert.deepEqual([...locale.languages.keys()], ['en', 'zh'])
+  assert.deepEqual(warnings, [])
 })
 
+test('apply degrades cleanly when the locale service is absent', () => {
+  const { exports, warnings, timers } = loadClient()
+  assert.doesNotThrow(() => exports.apply({ effect() {} }))
+  assert.ok(warnings.some(line => line.includes('locale service is unavailable')))
+  assert.equal(timers.size, 0)
+})

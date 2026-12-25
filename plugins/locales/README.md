@@ -38,9 +38,10 @@ The DSH locale runtime allows one owner for each language id and namespace. If a
 
 - Offline: dictionaries are embedded in `lib/client.js`; no fetch, WebSocket, telemetry, or model call is made.
 - Browser access is limited to the public DSH `locale` service (`getLocale`, `addLanguage`, `register`, `locale/change`) and `document.documentElement.dir` for RTL. The plugin does not read or write page content, cookies or localStorage; DSH's own locale settings persist the preference.
+- Dictionary registration is deferred into chunks of 12 namespaces on short timers, so the Web client's finite activation budget is not exhausted by hundreds of synchronous registrations; cleanup cancels pending chunks and disposes the dictionaries already registered.
 - This package contains translations, not application logic: a missing or empty translation key displays English (the locale runtime's fallback chain ends at `en`).
 - Coverage is uneven by design. Hindi, Bengali and Urdu are broad; Tamil and Telugu start with core UI namespaces. Translations, including the Hindi/Bengali/Urdu data taken from the upstream pack, have not been reviewed by native speakers for this store, and RTL layout has not been checked in a browser here.
-- Verified in this environment: generated bundle syntax, dictionary key/placeholder parity for the Tamil/Telugu files, module registration/cleanup/conflict behavior through unit tests, and an isolated DSH profile install/config/boot. A rendered browser language switch is still unverified.
+- Verified in this environment: generated bundle syntax, dictionary key/placeholder parity for the Tamil/Telugu files, module registration/cleanup/conflict and chunked-registration behavior through unit tests, and an isolated DSH profile install/config/boot. A rendered browser language switch is still unverified.
 - Requires DSH `^0.4.0-alpha.1` (`engines.dsh`). Node 20+ is only used by the optional dictionary build script.
 
 ## Files and build
@@ -65,4 +66,3 @@ The build fails on malformed namespace filenames, non-string values, unsafe keys
 ## Attribution and license
 
 MIT for this package's code, build tooling, documentation, Tamil and Telugu translations, and RTL handling. The Hindi, Bengali and Urdu dictionaries are copied unchanged from `dsh-locale-pack@0.11.2` (MIT, Copyright (c) 2026 dsh-locale-pack contributors). Translation keys and English source strings follow the DeepSeek Harness Web UI (MIT, Copyright (c) 2026 DeepSeek). See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) and `LICENSES/` for the notices and full license texts.
-

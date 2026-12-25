@@ -1,6 +1,6 @@
 {
   "name": "dsh-india-locales",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Adds Indic languages to the DeepSeek Harness Web UI language picker with bundled, offline UI dictionaries: broad Hindi, Bengali and Urdu packs (adapted from MIT dsh-locale-pack) plus core Tamil and Telugu translations, English fallback, and RTL direction handling for Urdu.",
   "license": "MIT",
   "author": "dsh-india contributors",
@@ -69,4 +69,3 @@
   },
   "homepage": "https://github.com/srikanthlogic/dsh-india/tree/main/plugins/locales#readme"
 }
-
