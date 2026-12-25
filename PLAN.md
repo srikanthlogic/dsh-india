@@ -1,0 +1,211 @@
+# India-DSH — India-specific DSH Plugin Index Store
+
+**Status:** Draft plan for approval (2026-12-25)
+**Workspace:** `/data/home/India-DSH`
+**Target runtime:** DSH 0.4.0-alpha.1 (installed); index format 1
+
+## 1. Objective
+
+Run a curated, India-focused DSH plugin store:
+
+1. **Index store** — a valid DSH plugin-market **format 1** index (`index.json` + icons) served from a fast, India-reachable HTTPS endpoint, plus a browsable static catalog site and install docs.
+2. **Aggregate** — list existing, genuinely India-relevant DSH plugins from the community ecosystem (after verification), and wrap capable India npm/MCP services as DSH bundles where they are not yet DSH plugins.
+3. **Build** — author original `@india-dsh/*` DSH plugins covering India-specific everyday, language, identity, payments, and data workflows.
+4. **Trust** — every listed entry carries provenance, a capability/risk profile, and a verification tier. Nothing is listed unverified.
+
+**Not in scope (for now):** being an official DeepSeek/Government of India product; moving money; storing Aadhaar/identity data; scraping IRCTC/gov sites; a DSH fork.
+
+## 2. What exists today (verified before planning)
+
+- DSH ships **no central marketplace**. A store is any static HTTPS **format 1** JSON index; users enable the experimental **Custom plugin indexes** bundle, then **Plugins → Discover → Add index source**.
+- Format 1 essentials (`@deepseek-ai/dsh-plugin-market-index`):
+  - Root: `format: 1`, `title` (LocalizedText, must include `en`), optional `description`, `metadata.categories`, `metadata.labels`, `metadata.sortKeys`, `plugins[]`.
+  - Plugin: `name`, `title`/`description`/`icon`/`author`/`homepage`/`repository`, `metadata.category`/`labels`/`sortKeys`, `versions[]`.
+  - Version: `version`, `publishTimestamp` (unix seconds), `source` = `{type:"npm"}` or `{type:"git", url, commit (40-hex), path?}`, optional `engines.dsh` (SemVer range).
+  - Hosting: JSON ≤ 128 MiB default, served 2xx without redirects; relative icons (`icons/foo.svg`) or `https:` URLs.
+- **Validator** is published on npm (`@deepseek-ai/dsh-plugin-market-index`, current 0.4.0-alpha.1). The reference **generator** is not published (404 on npm) — we write our own thin generator around the validator.
+- **Ecosystem:** community catalogs exist (e.g. `dsh-plugin-catalog` 2026.1224.39984: 17,144 plugins; other markets/indexes beyond that). A word-boundary scan of the 17k catalog for India terms found **essentially zero India-specific DSH plugins**; the only near-hit is `@mimateinn/dsh-i18n` (adds 20 locales including Hindi). So aggregation is thin for true India features, while wrapping India npm/MCP capabilities and building new plugins is the main work.
+- **Shipped DSH UI locales:** `en, zh, fr, de, ru, ja, pt, es` — **no Hindi or other Indic language**.
+- **India capability supply exists in npm/MCP**, e.g. pincode datasets, UPI link/QR payload libs, Indian ID validators, GST invoice math, transliteration, Bhashini clients, railway/MCP servers, market data libs, Aadhaar eKYC XML tooling. A DSH MCP bundle can connect existing MCP servers via configuration-only bundles.
+- This workspace is empty (greenfield).
+
+## 3. Store architecture
+
+```
+India-DSH/
+├─ PLAN.md
+├─ README.md
+├─ store/
+│  ├─ sources.yaml          # upstream catalogs/sources, pinned versions/dates
+│  ├─ plugins.yaml          # curated source of truth (entries + provenance + tier)
+│  └─ relevance.yaml        # India keyword/theme rules + reviewed decisions
+├─ tooling/
+│  ├─ build-index/          # plugins.yaml + npm metadata -> format 1 index.json + icons/
+│  ├─ scan/                 # manifest, tarball, license, capability/risk static checks
+│  ├─ verify-install/       # isolated DSH profile: install, activate, smoke, cleanup
+│  └─ site/                 # static catalog site generator (search, filters, install docs)
+├─ plugins/                 # original plugins (one directory per package)
+├─ site/                    # deployable output: index.json, icons/, HTML catalog
+└─ .github/workflows/       # CI validate/build/deploy, scheduled refresh
+```
+
+### 3.1 Curated data model (`store/plugins.yaml`, sketch)
+
+```yaml
+sources:
+  - id: awesome
+    url: https://cdn.jsdelivr.net/npm/dsh-plugin-catalog@2026.1224.39984/index.json
+    kind: catalog
+  - id: npm-search
+    kind: npm
+    queries: [dsh india, dsh hindi, dsh irctc, dsh upi, dsh bhashini, ...]
+
+plugins:
+  - name: "@mimateinn/dsh-i18n"
+    tier: aggregated-verified       # original | aggregated-verified | aggregated-listed
+    origin: npm
+    category: india-languages
+    labels: [verified, network, free, open-source]
+    india_reason: "Adds Hindi (among 20) locales to the DSH Web UI."
+    pinned_version: 0.2.6           # optional; else highest compatible
+    notes: "..."
+  - name: "@india-dsh/ids"
+    tier: original
+    origin: workspace
+    category: india-identity
+    labels: [verified, offline, free, open-source]
+```
+
+The index is **generated**, never hand-edited. CI validates with the official validator.
+
+### 3.2 Categories (bilingual titles en/hi) and labels
+
+Categories: `india-identity`, `india-payments`, `india-languages`, `india-people` (address/civic/travel/calendar), `india-markets`, `india-dev`, `general-utilities`.
+
+Labels (declared; used for Discover filtering):
+`verified`, `inspected`, `offline`, `network`, `needs-api-key`, `local-only`, `hindi`, `tamil`, `telugu`, `bengali`, `marathi`, `gujarati`, `kannada`, `malayalam`, `punjabi`, `odia`, `assamese`, `free`, `open-source`, plus capability labels `cap-network`, `cap-fs`, `cap-shell`, `cap-env`, `cap-llm`.
+
+Sort keys: standard `github_stars`, `npm_weekly_downloads` (values only when measured; missing omitted).
+
+### 3.3 Trust tiers & verification gate
+
+| Tier | Meaning | Gate |
+|---|---|---|
+| `original` | Built and maintained in this repo | Tests, clean-profile install + activation, smoke tool run, metadata/icon/detail check |
+| `aggregated-verified` | Third-party plugin we installed and exercised | Static scan + license + isolated install/activation + smoke; then tested on each DSH release line we claim |
+| `aggregated-listed` | Inspected, not executed | Manifest has `dsh.bundle`; npm metadata; license allowlist; engines/peer compatibility; static tarball scan; visible provenance |
+
+Static scan flags: install/postinstall scripts, obfuscated/minified payloads, `eval`, unexpected network destinations, credential/home-dir reads, hardcoded keys, missing/forbidden license, icon/branding that implies official status, name imitating `@deepseek`, `@deepseek-ai`, `@deepseek-harness`.
+
+Capability profile per plugin is taken from the package itself and from the community catalog's capability data where available, then shown on the site.
+
+## 4. Aggregation pipeline
+
+1. **Ingest pinned upstream snapshots**: `dsh-plugin-catalog` (awesome-dsh-plugin), other market catalogs, npm registry search by India terms, manual submissions. Keep provenance (`source`, snapshot/mtime).
+2. **India relevance filter**: word-boundary keyword themes (identity, payments, languages/transliteration, address/PIN, civic/travel, markets, dev) + semantic triage; human-reviewed `relevance.yaml`; reject false positives (e.g. `NSE` hydrology, Railway cloud).
+3. **Resolve metadata** from npm: versions, publish times, `engines`/peers, license, repository, keywords, downloads, stars (optional token).
+4. **Compatibility**: derive SemVer range from `engines.dsh` or `@deepseek-ai/dsh*` peer deps; test install/activate on DSH 0.4.0-alpha.1 and any older supported line; pin exact version; flag prereleases.
+5. **Dedupe, rank, categorize, label** with an India-reason note; build `versions[]` sorted highest-compatible first; timestamps unix seconds.
+6. **Generate + validate** `index.json` (+ `icons/`); publish atomically; retain snapshots.
+7. **Recurring refresh** on schedule and on DSH releases; remove or mark broken entries within days; keep an exclusions list with reasons.
+8. **Wrap-as-plugin path**: for India services that have strong npm libraries/MCP servers but no DSH plugin, create a small DSH bundle (`mcp` config-only bundle or tools plugin) and list it as `original`.
+
+Given the current ecosystem, expect the first aggregated list to be small (localization, useful generic utilities, vetted MCP bridges); the store's distinct value is the original India plugin set.
+
+## 5. Original India plugin program
+
+Design rules for every plugin: standalone bundle per the DSH plugin spec (`dsh.bundle.patch`, `cordis.patch.yml`, `index.js`, locale JSON, `icon.svg`, `docs/DETAIL.md`, allowlisted `files`); en + hi metadata at minimum; original/licensed icon and detail doc; no install scripts; minimal or bundled dependencies; no telemetry by default; offline-first; user credentials only via DSH config; explicit network/capability labels; exact data provenance/licences.
+
+### Phase A — offline, low-risk (first builds)
+
+| Plugin | What it does | Capability |
+|---|---|---|
+| `@india-dsh/ids` | Validate/normalize/mask Aadhaar (Verhoeff), PAN, GSTIN (state + checksum), IFSC, UPI VPA, PIN code, Indian mobile; GST state codes. Never stores inputs. | offline tools |
+| `@india-dsh/money` | INR formatting (lakh/crore, Indian grouping, ₹), amount-in-words (Indian numbering), GST invoice split (CGST/SGST/IGST, inclusive/exclusive, rounding), fiscal-year/quarter helpers (Apr–Mar). | offline tools |
+| `@india-dsh/pincode` | Offline India Post PIN directory: lookup by PIN, search by city/district/state, nearest; bundled dataset with version + licence. | offline tools + data |
+| `@india-dsh/upi` | Build/parse `upi://pay` deep links and NPCI-spec QR payloads; validate VPA/amount/currency/params. No payment initiation, no PIN handling. | offline tools |
+| `@india-dsh/translit` | Indic transliteration (Devanagari/IAST/ITRANS/Hinglish), Unicode normalize Indic digits, collation helpers; wraps vetted libraries. | offline tools |
+
+Each ships tools plus tests; sizeable data (e.g. PIN DB) is bundled if reasonable, else fetched once with pinned checksum.
+
+### Phase B — Indic language experience
+
+| Plugin | What it does |
+|---|---|
+| `@india-dsh/indic-locales` | Client UI locale pack adding Hindi + top Indic languages (Tamil, Telugu, Bengali, Marathi, Gujarati, Kannada, Malayalam, Punjabi, Odia, Assamese; Urdu if appropriate) via DSH's locale API. One plugin, language picker; start with high-quality Hindi + 3–4 languages, then expand. Reviews per language; fallback to English. |
+
+### Phase C — credentialed/API-backed connectors (user-supplied keys)
+
+| Plugin | What it does | Guardrails |
+|---|---|---|
+| `@india-dsh/bhashini` | Bhashini (ULCA) translation, transliteration, ASR/TTS across scheduled languages. | `needs-api-key`, `network`; requests only on user action; no logging of content; clear no-key guidance. |
+| `@india-dsh/markets` | AMFI mutual-fund NAV, Indian indices/quotes via permitted provider adapters; INR views. | Read-only, cached, rate-limited; ToS review per provider; no advice; no trading. |
+| `@india-dsh/rail` | Station search, schedules, train running status, PNR status via authorized/provider APIs. | Provider adapters; PNR treated as personal data, never logged/persisted; no booking, no captcha bypass/scraping. |
+| **MCP bridge bundles** | Wrap existing India MCP servers (rail, fintech, gov-data) as DSH config-only bundles. | Per-server security review; credentials via DSH config; `needs-api-key`/`network`. |
+
+### Phase D — sensitive, only after legal/security review
+
+- `@india-dsh/ekyc-local` — parse/verify user-supplied **offline Aadhaar eKYC XML/ZIP** locally (UIDAI certs, masked output), no storage of Aadhaar numbers, explicit consent UX.
+- `@india-dsh/redact` — PII detection/redaction for Indian identifiers in text/logs (Aadhaar, PAN, GSTIN, phone, UPI VPA, IFSC).
+- Submission portal / community plugin intake, store UI helpers, opt-in analytics in the catalog site only.
+
+**Explicitly excluded:** DigiLocker/Aadhaar network auth without a licensed provider and legal review; payment initiation; storing Aadhaar/eKYC/UPI credentials; scraping IRCTC/NTES/NSE/BSE; investment advice.
+
+## 6. Hosting, delivery, operations
+
+- **Canonical index URL:** `https://<domain>/index.json` (HTTPS, 2xx, no redirects) with `/icons/`; static catalog site at `https://<domain>/`.
+- **Primary hosting in/close to India** (Indian object storage/CDN or global CDN with India PoPs) to keep TTFB low where jsDelivr/GitHub can be slow; **secondary mirrors** (GitHub Pages, jsDelivr) documented. Cache headers and ETags; index validation in CI.
+- **Install paths:** Discover tab (add index source) is primary; docs also list direct `dsh plugin add <name>@<version>` and pinned `git+...#<commit>` forms.
+- **Operations:** synthetic checks from India + one global region; alert on index failures/staleness; weekly automated rebuild; snapshots retained for rollback; incident process removes bad entries fast.
+- **Distribution:** original plugins published to npm under the project scope with provenance, 2FA, exact versions pinned in the index.
+
+## 7. CI/CD and quality gates
+
+- PR: schema validation of `plugins.yaml`, index build, official validator, icon/URL checks, plugin tests, lint/typecheck, license/secret scans.
+- Scheduled: refresh upstream data, rebuild, verify, open PR/deploy on change.
+- Verification harness: isolated DSH profile/container with restricted network, install pinned bundle, confirm activation, smoke tool, uninstall; never run untrusted packages outside isolation.
+- Release rollback: atomic deploy + previous snapshot redeploy.
+- Every original plugin declares `engines.dsh` and is checked against current DSH and the next prerelease.
+
+## 8. Governance, legal, privacy
+
+- **Licensing:** original code MIT or Apache-2.0; data and third-party icons only where redistribution is permitted; provenance/attribution for aggregated metadata; site credits upstream catalogs. Confirm licence for PIN data, AMFI data, etc. before bundling.
+- **Branding:** clearly unofficial/community; no Government of India, UIDAI, IRCTC, NPCI, RBI, SEBI emblems/logos; no names implying official endorsement; domain/name check.
+- **DPDP Act 2023 & rules:** minimization, local processing, consent for any third-party transmission, no PII retention, no default telemetry, published privacy policy; API-backed plugins disclose what is sent where.
+- **Aadhaar:** no Aadhaar storage/authentication service; local-only validation; offline eKYC only after legal review.
+- **UPI/payments:** deep links/QR payloads only; no PIN/credential handling, no payment initiation.
+- **Data ToS:** authorized/public APIs only; no scraping or captcha bypass; market data disclaimers (not investment advice); PNR treated as personal data.
+- **Security:** disclosure policy, risk labels, maintainer review, fast takedown, maintainer access policy for npm/domain/hosting.
+
+## 9. Milestones
+
+| Milestone | Deliverables | Exit criteria |
+|---|---|---|
+| **M0 — Decisions & scaffold** (2–3 days) | Confirm brand/domain, npm scope, hosting, first language set; scaffold repo; vendor validator; schema; preview index + site | Index validates; adds and appears in DSH 0.4.0-alpha.1 Discover from preview URL |
+| **M1 — Aggregation MVP** (week 1) | Ingestion, relevance filter, scan/trust tiers, first curated list (target 10–15 vetted entries), site + docs, CI deploy | Published index validates; every listed entry verified to its claimed tier; install path tested |
+| **M2 — Offline originals** (weeks 2–3) | `ids`, `money`, `pincode`, `upi`, `translit` on npm, tested, indexed | Each installs and runs smoke tests on current DSH; metadata/icons/details verified; listed `verified` |
+| **M3 — Indic locales** (weeks 3–4) | `indic-locales` with Hindi + first 3–4 languages, then expand | Language switch works in Web UI; translation review; fallbacks clean |
+| **M4 — Credentialed connectors** (weeks 4–6) | `bhashini`, `markets`, `rail` provider adapters + vetted MCP bridge bundles | User-key config works; no secret/PII logging; labels and docs accurate |
+| **M5 — Sensitive & ecosystem** (weeks 7–8+) | Offline eKYC verifier (post legal review), redaction, submission flow, localized site, lighter mirrors | Legal sign-off; tests; documented consent/limitations |
+
+Ongoing: scheduled refresh, DSH release compatibility, security review, community submissions.
+
+## 10. Success metrics
+
+- Index validates on every deploy; availability ≥ 99.9%; India TTFB target < 300 ms.
+- Verified install success on current DSH: 100% for originals, ≥ 95% for aggregated-verified.
+- New user reaches a working India plugin in < 5 minutes from the documented path.
+- Catalog growth: 10+ vetted entries by M1; 5 original plugins by M2; languages pack by M3.
+- Zero high-severity security incidents; broken/stale entries removed within 7 days.
+
+## 11. Decisions needed from you
+
+1. **Name / domain / npm scope** (e.g. `@india-dsh` or `@bharat-dsh`) and who owns npm org + hosting accounts.
+2. **Hosting budget/provider** — primary India-reachable CDN/object store (plus GitHub Pages mirror), or start with GitHub Pages/jsDelivr only?
+3. **First Indic languages** — Hindi plus which: Tamil, Telugu, Bengali, Marathi, Gujarati, Kannada, Malayalam, Punjabi, Odia, Assamese?
+4. **Credentialed providers** — do we allow user-supplied keys for Bhashini, a rail/PNR API provider, market data? Any paid API budget?
+5. **Scope boundary** — is offline Aadhaar eKYC / DigiLocker / PII redaction in scope now, or deferred?
+6. **Aggregation scope** — India-relevant plugins only (with a `general-utilities` exception), or list all useful DSH plugins alongside?
+7. **License choice** for our code/data (MIT vs Apache-2.0) and legal/entity owner for the store.
+
+Once these are confirmed, start with M0.

@@ -1,0 +1,94 @@
+name: dsh-india
+# Running DSH version the store is tested against; original plugins must accept it.
+dshVersion: "0.4.0-alpha.1"
+
+site:
+  # Update this if the GitHub repository or Pages URL changes. Must end with a slash.
+  url: "https://srikanthlogic.github.io/dsh-india/"
+
+github:
+  owner: srikanthlogic
+  repo: dsh-india
+  branch: main
+
+title:
+  en: "dsh-india — India plugin store"
+  hi: "dsh-india — भारत प्लगइन स्टोर"
+
+description:
+  en: "Verified DeepSeek Harness plugins for India: local identifier checks, INR and GST tools, UPI links, PIN codes, Indic languages, and India-relevant community plugins."
+  hi: "भारत के लिए सत्यापित DeepSeek Harness प्लगइन: स्थानीय पहचान जाँच, INR और GST टूल, UPI लिंक, पिन कोड, भारतीय भाषाएँ और भारत से जुड़े समुदाय प्लगइन।"
+
+categories:
+  india-identity:
+    en: "Identity and compliance"
+    hi: "पहचान और अनुपालन"
+  india-money:
+    en: "Money and tax"
+    hi: "पैसा और कर"
+  india-address:
+    en: "Address and PIN code"
+    hi: "पता और पिन कोड"
+  india-upi:
+    en: "UPI payments"
+    hi: "UPI भुगतान"
+  india-languages:
+    en: "Indian languages"
+    hi: "भारतीय भाषाएँ"
+  india-data:
+    en: "India data"
+    hi: "भारतीय डेटा"
+  general-utilities:
+    en: "General utilities"
+    hi: "सामान्य उपयोगिताएँ"
+
+labels:
+  verified:
+    en: "Verified"
+    hi: "सत्यापित"
+  original:
+    en: "Original"
+    hi: "मौलिक"
+  aggregated:
+    en: "Aggregated"
+    hi: "संगृहीत"
+  offline:
+    en: "Offline"
+    hi: "ऑफ़लाइन"
+  network:
+    en: "Uses network"
+    hi: "नेटवर्क का उपयोग"
+  needs-api-key:
+    en: "Needs API key"
+    hi: "API कुंजी आवश्यक"
+  local-only:
+    en: "Local only"
+    hi: "केवल स्थानीय"
+  free:
+    en: "Free"
+    hi: "निःशुल्क"
+  open-source:
+    en: "Open source"
+    hi: "ओपन सोर्स"
+  hindi:
+    en: "Hindi"
+    hi: "हिन्दी"
+  indic:
+    en: "Indic languages"
+    hi: "भारतीय भाषाएँ"
+  sensitive:
+    en: "Sensitive data"
+    hi: "संवेदनशील डेटा"
+
+sortKeys:
+  github_stars:
+    title:
+      en: "GitHub stars"
+      hi: "GitHub सितारे"
+    order: desc
+  npm_weekly_downloads:
+    title:
+      en: "npm weekly downloads"
+      hi: "npm साप्ताहिक डाउनलोड"
+    order: desc
+

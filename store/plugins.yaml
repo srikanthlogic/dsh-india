@@ -1,0 +1,43 @@
+# Curated source of truth for the dsh-india index.
+#
+# Each entry is either:
+#   origin: original    -> package in plugins/<dir>/ (must be committed; pinned to its git commit)
+#   origin: aggregated  -> third-party npm plugin (added by the aggregation milestone)
+#
+# Entry fields:
+#   name       package name (must match package.json for originals)
+#   origin     original | aggregated
+#   path       repository-relative package directory (originals)
+#   category   declared category id from store/store.yaml
+#   labels     declared label ids from store/store.yaml
+#   india_reason  why this plugin belongs in an India-specific store
+#
+# The generated index is never edited by hand.
+
+plugins:
+  - name: dsh-india-ids
+    origin: original
+    path: plugins/ids
+    category: india-identity
+    labels:
+      - verified
+      - original
+      - offline
+      - local-only
+      - free
+      - open-source
+      - sensitive
+    india_reason: "Local validation and masking for Aadhaar, PAN, GSTIN, IFSC, UPI VPA, PIN code and Indian mobile numbers; inputs are never stored or sent."
+
+  - name: dsh-india-money
+    origin: original
+    path: plugins/money
+    category: india-money
+    labels:
+      - verified
+      - original
+      - offline
+      - free
+      - open-source
+    india_reason: "Indian rupee formatting, Indian-numbering amount words, GST invoice splits and April–March fiscal periods."
+

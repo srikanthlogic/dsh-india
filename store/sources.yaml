@@ -1,0 +1,36 @@
+# Upstream sources for the aggregation pipeline (next milestone).
+# Pinned snapshots keep rebuilds reproducible; the generator reads these only to
+# find candidates, then verifies them independently before listing.
+
+sources:
+  - id: awesome-dsh-plugin
+    kind: npm-catalog
+    package: dsh-plugin-catalog
+    snapshot: "2026.1224.39984"
+    url: "https://cdn.jsdelivr.net/npm/dsh-plugin-catalog@2026.1224.39984/plugins.json"
+    note: "17,144 community entries as of 2026-12-24; discovery and capability metadata only."
+
+  - id: npm-search
+    kind: npm-search
+    queries:
+      - "dsh india"
+      - "dsh indian"
+      - "dsh bharat"
+      - "dsh hindi"
+      - "dsh indic"
+      - "dsh aadhaar"
+      - "dsh digilocker"
+      - "dsh upi"
+      - "dsh irctc"
+      - "dsh railway india"
+      - "dsh gst"
+      - "dsh pincode"
+      - "dsh bhashini"
+      - "dsh ayurveda"
+      - "dsh nse bse"
+    note: "Raw npm registry search; most hits are unrelated packages and must pass the India relevance review."
+
+  - id: manual
+    kind: submission
+    note: "India-relevant DSH plugins reported by contributors; reviewed like any other candidate."
+

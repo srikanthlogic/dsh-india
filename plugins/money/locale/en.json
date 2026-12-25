@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Indian money and GST",
+    "description": "Formats amounts in Indian rupees (lakh/crore grouping), writes amounts in words in the Indian numbering system, splits GST into CGST/SGST/IGST, and finds April–March fiscal years and quarters. Runs offline; rates are caller-supplied and results are not tax advice."
+  }
+}
+

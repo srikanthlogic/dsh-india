@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "India identifiers",
+    "description": "Validates and masks Indian identifiers—Aadhaar, PAN, GSTIN, IFSC, UPI ID, PIN code, and mobile number—locally. Nothing is sent or stored, and the full value is never echoed. Format checks do not prove that an identifier exists, is registered, or belongs to anyone."
+  }
+}
+

@@ -1,0 +1,35 @@
+{
+  "name": "dsh-india-store",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "dsh-india: India-focused plugin index store for DeepSeek Harness",
+  "license": "MIT",
+  "author": "dsh-india contributors",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/srikanthlogic/dsh-india.git"
+  },
+  "homepage": "https://srikanthlogic.github.io/dsh-india/",
+  "engines": {
+    "node": ">=22.19.0"
+  },
+  "workspaces": [
+    "plugins/*"
+  ],
+  "scripts": {
+    "build": "node tooling/build-index.mjs && node tooling/build-site.mjs",
+    "build:index": "node tooling/build-index.mjs",
+    "build:site": "node tooling/build-site.mjs",
+    "validate": "node tooling/validate-index.mjs",
+    "test": "node --test plugins/*/test/*.test.mjs",
+    "check": "npm test && npm run build && npm run validate"
+  },
+  "devDependencies": {
+    "@deepseek-ai/dsh-plugin-market-index": "0.4.0-alpha.1",
+    "@deepseek-ai/dsh-tools": "0.4.0-alpha.1",
+    "semver": "^7.8.6",
+    "yaml": "^2.9.1"
+  }
+}
+

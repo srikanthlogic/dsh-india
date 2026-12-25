@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>dsh-india — India plugin store for DeepSeek Harness</title>
+  <meta name="description" content="India-focused plugin index for DeepSeek Harness: verified Indian identifier, INR, GST, UPI, PIN code, and Indic language plugins.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="icons/dsh-india-ids.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#plugins">Skip to plugins</a>
+  <header class="top">
+    <div class="wrap top-row">
+      <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"></span><span id="brand-name">dsh-india</span></a>
+      <nav class="top-nav" aria-label="Page sections">
+        <a href="#setup">Add to DSH</a>
+        <a href="#plugins">Plugins</a>
+        <a href="#trust">Trust</a>
+        <a href="https://github.com/srikanthlogic/dsh-india" rel="noopener noreferrer">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="wrap">
+    <section class="hero" aria-labelledby="hero-title">
+      <p class="eyebrow">Unofficial community index · <span id="dsh-version">DeepSeek Harness</span></p>
+      <h1 id="hero-title">dsh-india — India plugin store</h1>
+      <p id="hero-desc" class="lede">Verified DeepSeek Harness plugins for India: local identifier checks, INR and GST tools, UPI links, PIN codes, Indic languages, and India-relevant community plugins.</p>
+      <div class="cta-row">
+        <a class="button primary" href="#setup">Add index source</a>
+        <a class="button" href="#plugins">Browse plugins</a>
+      </div>
+    </section>
+
+    <section id="setup" class="panel" aria-labelledby="setup-title">
+      <h2 id="setup-title">Add to DeepSeek Harness</h2>
+      <ol class="steps">
+        <li>In <strong>Plugins → Experimental plugins</strong>, enable <strong>Custom plugin indexes</strong>.</li>
+        <li>Open <strong>Plugins → Discover → Add index source</strong>.</li>
+        <li>Paste this index URL and confirm:</li>
+      </ol>
+      <div class="copy-row">
+        <code id="index-url">index.json</code>
+        <button class="copy" type="button" id="copy-index">Copy</button>
+      </div>
+      <p class="fine">DSH shows the exact source and versions before installing anything. Prefer a direct install? Every plugin card lists a pinned command.</p>
+    </section>
+
+    <section id="plugins" aria-labelledby="plugins-title">
+      <div class="section-head">
+        <h2 id="plugins-title">Plugins</h2>
+        <p id="count" class="count" role="status" aria-live="polite"></p>
+      </div>
+      <div class="controls">
+        <label class="search">
+          <span class="sr-only">Search plugins</span>
+          <input id="search" type="search" placeholder="Search plugins, tools, languages…" autocomplete="off" spellcheck="false">
+        </label>
+        <label class="select">
+          <span class="sr-only">Sort plugins</span>
+          <select id="sort">
+            <option value="index">Recommended</option>
+            <option value="name">Name A–Z</option>
+            <option value="newest">Newest</option>
+          </select>
+        </label>
+      </div>
+      <div id="categories" class="chips" role="group" aria-label="Filter by category"></div>
+      <div id="cards" class="cards"></div>
+      <p id="empty" class="empty" hidden>No plugins match this filter.</p>
+    </section>
+
+    <section id="trust" class="panel" aria-labelledby="trust-title">
+      <h2 id="trust-title">What listing means</h2>
+      <ul class="trust-list">
+        <li><strong>Original</strong> — built in the <a href="https://github.com/srikanthlogic/dsh-india" rel="noopener noreferrer">dsh-india</a> repository; installed and exercised on the DSH version shown above, with tests.</li>
+        <li><strong>Aggregated, verified</strong> — third-party plugin inspected and exercised in an isolated profile before listing.</li>
+        <li><strong>Labels describe behavior</strong> — offline, network, needs API key, local-only, sensitive. Format validation never proves an identifier exists or belongs to anyone.</li>
+      </ul>
+      <p class="fine">Unofficial community project; not affiliated with DeepSeek or any Government of India body. No government emblems or official endorsements are used. <a href="https://github.com/srikanthlogic/dsh-india" rel="noopener noreferrer">Source, policy and contribution guide</a>.</p>
+    </section>
+  </main>
+
+  <footer class="wrap footer">
+    <p>MIT-licensed store and original plugins. This site has no tracking, cookies, or external assets.</p>
+  </footer>
+  <script src="app.js" type="module"></script>
+</body>
+</html>
+
