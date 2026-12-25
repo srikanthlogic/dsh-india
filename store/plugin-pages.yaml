@@ -1,0 +1,357 @@
+# Curated per-plugin detail pages for the dsh-india catalog site.
+#
+# Every plugin listed in store/plugins.yaml must have exactly one page here.
+# tooling/build-site.mjs validates coverage against dist/catalog.json and
+# writes each page to dist/plugins/<slug>/index.html.
+#
+# Fields:
+#   plugin    package name from store/plugins.yaml
+#   slug      URL segment for /plugins/<slug>/ (lowercase letters, digits, hyphens)
+#   license   SPDX identifier of the plugin package
+#   lede      one or two plain-language sentences: what it is and why it helps
+#   helps     short "how it helps" bullets (1-6)
+#   useCases  list of { title, text } practical scenarios (1-6)
+#   examples  list of { title, command?, text? } concrete calls or flows (1-6)
+#   limits    honest limits, privacy/safety notes and verification caveats (1-8)
+
+pages:
+  - plugin: dsh-india-ids
+    slug: ids
+    license: MIT
+    lede: "Check Indian identifier formats offline and mask them before they reach tickets, notes or logs: Aadhaar, PAN, GSTIN, IFSC, UPI IDs, PIN codes and mobile numbers."
+    helps:
+      - "Catches typos and malformed values before vendor onboarding, invoicing, form submission or payment setup."
+      - "Returns a masked form, for example `XXXX XXXX 1234` or `27*********F1ZV`, that can be shown or stored safely."
+      - "Runs fully offline: no database, no government or bank lookup, no state."
+      - "Reports the GST state code and state name for a GSTIN."
+    useCases:
+      - title: "Vendor and client onboarding"
+        text: "Before creating a vendor or client record, check the format of GSTIN, PAN, IFSC and UPI ID, and keep only masked values in notes."
+      - title: "Support tickets and chat handoffs"
+        text: "Mask Aadhaar, PAN or mobile numbers before quoting them in a ticket comment or handoff summary."
+      - title: "Address and contact sanity checks"
+        text: "Confirm a PIN code and a 10-digit Indian mobile number are well formed before saving an address; spaces, hyphens and +91/0 prefixes are handled."
+      - title: "QA and test fixtures"
+        text: "Validate synthetic Aadhaar, PAN or GSTIN-shaped values in form tests without touching real identifiers."
+    examples:
+      - title: "Validate a GSTIN"
+        command: 'india_id_validate({ kind: "gstin", value: "27AAPFU0939F1ZV" })'
+        text: "Returns valid, the masked form `27*********F1ZV`, and GST state code 27 (Maharashtra)."
+      - title: "Mask a PAN"
+        command: 'india_id_mask({ kind: "pan", value: "ABCPE1234F" })'
+        text: "Checks the PAN shape and holder-type letter, then returns `AB******4F`."
+      - title: "Check a PIN code"
+        command: 'india_id_validate({ kind: "pincode", value: "400 001" })'
+        text: "Spaces are ignored; the value is valid and masked as `400***`."
+    limits:
+      - "Format validation only: a valid value does not prove the identifier exists, is registered, is active or belongs to anyone. There is no Aadhaar, NPCI, bank or government lookup."
+      - "Aadhaar uses the Verhoeff checksum and UIDAI first-digit rule, so a mistyped number that still passes the checksum cannot be detected. PAN has no public check digit; GSTIN uses the base-36 checksum."
+      - "Tool arguments are still recorded in the DSH session log like any tool call; prefer synthetic or already-masked data where possible."
+      - "Not Aadhaar authentication, KYC verification, or tax/legal advice."
+
+  - plugin: dsh-india-money
+    slug: money
+    license: MIT
+    lede: "Indian rupee formatting, amount in words, GST splits and April–March fiscal periods: the recurring money arithmetic for invoices, quotes and reports."
+    helps:
+      - "Formats amounts with Indian digit grouping (`₹12,34,567.89`) instead of Western grouping."
+      - "Writes amounts in words using lakh and crore, ready for invoices, receipts and vouchers."
+      - "Splits GST into CGST/SGST (intra-state) or IGST (inter-state), inclusive or exclusive of tax, at any caller-supplied rate."
+      - "Turns a date into the Indian fiscal year, quarter and assessment year with period boundaries."
+    useCases:
+      - title: "Invoice and quote preparation"
+        text: "Format line totals in Indian grouping and generate the amount in words for the invoice footer."
+      - title: "GST breakdown checks"
+        text: "Turn an inclusive or exclusive quote into taxable value, CGST/SGST or IGST using the rate printed on the invoice."
+      - title: "Finance and compliance reporting"
+        text: "Group vouchers or expenses by Indian fiscal quarter and label assessment years without doing date arithmetic by hand."
+      - title: "Dashboards and exports"
+        text: "Format rupee totals for Indian readers and convert year-end dates to the right FY/AY and quarter."
+    examples:
+      - title: "Format with Indian grouping"
+        command: 'india_format_inr({ amount: 1234567.89 })'
+        text: "Returns `₹12,34,567.89`."
+      - title: "Amount in words"
+        command: 'india_amount_in_words({ amount: 123456.75 })'
+        text: "Returns `One Lakh Twenty-Three Thousand Four Hundred Fifty-Six Rupees and Seventy-Five Paise Only`."
+      - title: "Split GST"
+        command: 'india_gst_split({ amount: 1000, rate: 18 })'
+        text: "Returns taxable 1000, tax 180 split into CGST 90 and SGST 90 (total 1180). Pass `intraState: false` for IGST, or `inclusive: true` when the amount already includes GST."
+      - title: "Fiscal period for a date"
+        command: 'india_fiscal_period({ date: "2025-12-25" })'
+        text: "Returns FY 2025-26, Q3 (2025-10-01 to 2025-12-31) and AY 2026-27."
+    limits:
+      - "Arithmetic only: not tax, legal or financial advice. The correct GST rate, place of supply, HSN/SAC, cess, TDS/TCS and rounding policy remain the caller's responsibility."
+      - "No rate slabs, HSN lookup, holiday calendar or due dates; the fiscal tool returns year/quarter boundaries only."
+      - "Amounts are JSON numbers within documented limits (formatting up to 10^15; words up to 0–9×10^13 rupees). Out-of-range values are rejected instead of losing precision silently."
+      - "Offline, no storage. Tool arguments and results are recorded in the DSH session log, so avoid real invoice or customer data unless intended."
+
+  - plugin: dsh-india-pincode
+    slug: pincode
+    license: MIT
+    lede: "Look up Indian PIN codes and search by state or district offline from a bundled India Post directory snapshot."
+    helps:
+      - "Maps a 6-digit PIN code to its state/UT, district(s) and every state it touches."
+      - "Searches PIN codes by state and/or district, and lists states/UTs and their districts."
+      - "Answers immediately offline with no network call or API key."
+      - "Uses Government of India open data with attribution included in the package."
+    useCases:
+      - title: "Address entry checks"
+        text: "Confirm a customer's PIN code is well formed and show the matching district/state to catch a mistyped address before saving."
+      - title: "Sales and coverage planning"
+        text: "List PIN codes in a district or state to plan outreach or logistics zones; treat the result as a directory lookup, not delivery-status confirmation."
+      - title: "Spreadsheet cleanup"
+        text: "Normalise PIN codes from an export and resolve their states and districts for pivot tables or territory reports."
+      - title: "State and district dropdowns"
+        text: "Populate a state/UT selector and its districts from the bundled directory list."
+    examples:
+      - title: "Look up a PIN code"
+        command: 'india_pincode_lookup({ pincode: "400001" })'
+        text: "Returns found, state MAHARASHTRA, districts including MUMBAI, and the states it touches."
+      - title: "Search PIN codes by state"
+        command: 'india_pincode_search({ state: "goa", limit: 5 })'
+        text: "Returns up to 5 of the 89 GOA PIN codes; the response notes truncation and total."
+      - title: "List districts in a state"
+        command: 'india_pincode_areas({ state: "Kerala" })'
+        text: "Returns the dataset's district names for Kerala."
+    limits:
+      - "Bundled snapshot: `@devzoy/indian-pincode` 2.1.0, data snapshot 2025.10.03. New or revised PIN codes need a plugin update."
+      - "Not address verification, geocoding, delivery-coverage confirmation or a directory of streets and localities."
+      - "Some PIN codes cover more than one district (rarely more than one state); the result lists all of them and `state` is the primary one."
+      - "Offline, no state. Code is MIT; data is under GODL-India (see the plugin's DATA_LICENSE.md). Queries and results are logged in the DSH session."
+
+  - plugin: dsh-india-upi
+    slug: upi
+    license: MIT
+    lede: "Build and parse UPI payment links (upi://pay) and QR payloads locally for invoices, checkout screens and testing, without initiating payments or handling UPI PINs."
+    helps:
+      - "Creates a valid UPI deep link with payee VPA, name and optional amount, note and reference; the same payload a UPI QR code encodes."
+      - "Validates and decodes an existing link so payee, amount, currency, note and reference can be checked before paying."
+      - "Normalises amounts to two decimals and percent-encodes values; rejects malformed or duplicate-parameter links."
+      - "Runs offline: no NPCI, bank or payment-app connection."
+    useCases:
+      - title: "Invoice payment links"
+        text: "Generate a `upi://pay` link for the amount and payee on an invoice, then hand it to your own QR-code library."
+      - title: "Check before you pay"
+        text: "Parse a link copied from a bill or chat and inspect the payee name, amount and note. Remember that format validity does not confirm the payee."
+      - title: "App development and QA"
+        text: "Build fixture links for checkout and reconciliation tests without using a real payment or bank account."
+      - title: "Payment matching"
+        text: "Decode a customer's link to read the reference note and amount so the payment can be matched to the right order."
+    examples:
+      - title: "Build a payment link"
+        command: 'india_upi_build_link({ vpa: "asha@okhdfcbank", name: "Asha Devi", amount: "250" })'
+        text: "Returns `upi://pay?pa=asha@okhdfcbank&pn=Asha%20Devi&am=250.00&cu=INR`."
+      - title: "Parse a payment link"
+        command: 'india_upi_parse_link({ link: "upi://pay?pa=asha@okhdfcbank&pn=Asha%20Devi&am=250.00&cu=INR" })'
+        text: "Returns vpa asha@okhdfcbank, name Asha Devi, amount 250.00, currency INR."
+      - title: "Reject an invalid link"
+        command: 'india_upi_parse_link({ link: "https://example.com/pay" })'
+        text: "Returns invalid with the reason: expected a upi://pay? link."
+    limits:
+      - "Format only. It never initiates, authorises or verifies a payment, never opens a UPI app, never contacts NPCI or a bank, and never handles UPI PINs, OTPs or credentials."
+      - "A well-formed link does not prove the VPA exists, belongs to the stated name or is safe to pay. Check payee and amount in your payment app before paying."
+      - "Amounts are caller-supplied (positive, at most 2 decimals, up to 10,000,000); only INR is supported and links are capped at 2048 characters."
+      - "A link can contain a payee ID, name, amount and note; avoid pasting real payment links unless intended, as tool calls are recorded in the session log."
+
+  - plugin: dsh-india-translit
+    slug: translit
+    license: MIT
+    lede: "Transliterate between Indian scripts and romanization schemes, and normalize Indic/Urdu digits, with a bundled offline WebAssembly engine."
+    helps:
+      - "Converts text between Indian scripts and roman schemes: Devanagari, Tamil, Bengali, Urdu and dozens of others; IAST, ITRANS, Harvard-Kyoto, ISO, SLP1, Velthuis, WX and more."
+      - "Applies Hindi-style schwa deletion with `syncope: true` for natural Devanagari output from roman input."
+      - "Normalizes Indic/Urdu decimal digits to ASCII and applies Unicode NFC so numbers parse consistently."
+      - "Lists exactly which schemes the installed engine supports, so tool calls do not guess scheme ids."
+    useCases:
+      - title: "Names and titles for search or sorting"
+        text: "Transliterate Hindi or Tamil names to IAST or ITRANS for a search index, bibliography or URL slug while keeping the original alongside."
+      - title: "Typing Devanagari from roman input"
+        text: "Convert ITRANS-style roman input to Devanagari (with syncope for Hindi) for drafts or test fixtures."
+      - title: "Mixed-script data cleanup"
+        text: "Normalize Devanagari, Bengali, Tamil or Urdu digits in spreadsheets, prices or IDs before parsing."
+      - title: "Multilingual catalogues"
+        text: "Render a Hindi, Tamil or Bengali label in the romanization a reader expects without retyping it."
+    examples:
+      - title: "Devanagari to IAST"
+        command: 'indic_transliterate({ text: "भारत", from: "devanagari", to: "iast" })'
+        text: "Returns `bhārata`."
+      - title: "ITRANS to Devanagari"
+        command: 'indic_transliterate({ text: "namaste", from: "itrans", to: "devanagari" })'
+        text: "Returns `नमस्ते`."
+      - title: "Hindi-style schwa deletion"
+        command: 'indic_transliterate({ text: "ajay", from: "itrans", to: "devanagari", syncope: true })'
+        text: "Returns `अजय`."
+      - title: "Normalize digits"
+        command: 'indic_normalize_text({ text: "मूल्य १२३/४५" })'
+        text: "Returns `मूल्य 123/45`."
+    limits:
+      - "Changes script or romanization only, not meaning: this is not translation. Some target scripts are lossy (for example Bengali writes ba and va alike), so round-trips may differ."
+      - "Limits: 20,000 characters per transliteration and 100,000 for normalization; transliterating to the same scheme returns the input."
+      - "Normalization covers Unicode NFC plus listed Indic/Urdu digit ranges; it does not fix spelling, remove joiners or convert scripts."
+      - "Offline in-process WebAssembly; no network or state. Tool arguments and results are recorded in the DSH session log."
+
+  - plugin: dsh-india-locales
+    slug: locales
+    license: MIT
+    lede: "Adds Hindi, Bengali, Urdu, Tamil and Telugu to the DeepSeek Harness Web UI language picker with bundled offline dictionaries and RTL direction for Urdu."
+    helps:
+      - "Broad Hindi, Bengali and Urdu dictionaries (90 namespaces, 5,626 entries each; adapted from MIT dsh-locale-pack 0.11.2) with English fallback for missing keys."
+      - "Initial Tamil and Telugu core translations (9 namespaces, 150 keys each) so core screens are readable in those languages."
+      - "Sets `<html dir=\"rtl\">` for Urdu (and common RTL locale ids) and restores left-to-right for other languages."
+      - "Stays graceful beside other locale packs: if another pack already registered a language id, it warns and skips that language instead of breaking activation."
+    useCases:
+      - title: "Hindi-first teams"
+        text: "Let staff read the Web UI in Hindi; conversation text, commands and files stay exactly as they are."
+      - title: "Bengali and Urdu readers"
+        text: "Offer Bengali and Urdu in the language picker, with right-to-left page direction when Urdu is active."
+      - title: "Early Tamil and Telugu support"
+        text: "Show the core screens in Tamil or Telugu while broader dictionaries are still being translated; missing keys fall back to English."
+      - title: "Private and offline setups"
+        text: "Dictionaries ship inside the browser bundle, so language choice makes no network request."
+    examples:
+      - title: "Install and pick a language"
+        command: 'dsh plugin --profile web add "<pinned spec from the catalog>"'
+        text: "Restart the host, then open Settings → General → Language and pick हिन्दी, বাংলা, اردو, தமிழ் or తెలుగు."
+      - title: "Urdu direction"
+        text: "Choosing اردو sets the page to right-to-left; choosing another language restores left-to-right."
+      - title: "Coexistence with other packs"
+        text: "If dsh-locale-pack or @mimateinn/dsh-i18n already registered a language id, this plugin skips that language and keeps working for the rest."
+    limits:
+      - "Translations (including the upstream Hindi/Bengali/Urdu dictionaries) have not been reviewed by native speakers for this store; Tamil and Telugu are initial core coverage only."
+      - "Coverage is uneven: Hindi/Bengali/Urdu match 5,097 keys of the installed DSH 0.4.0-alpha.1 English baseline; missing, renamed or new keys fall back to English."
+      - "Use one locale pack per language: DSH allows one owner per language id and namespace, so overlapping packs may skip languages depending on load order."
+      - "Verified by unit tests and isolated install/boot; rendered language switching, RTL layout and browser interaction were not exercised here."
+
+  - plugin: dsh-india-aiwatchdog
+    slug: aiwatchdog
+    license: MIT
+    lede: "Read-only DSH tools for AI Watchdogs India (aiwatchdogs.in): browse public civic-audit projects, findings, leaderboards, live swarm telemetry, the retraction ledger and official Markdown pages."
+    helps:
+      - "Lets your DSH agent answer questions about Indian public-spending audits from AI Watchdogs India's live public read-only API."
+      - "Searches projects and findings by status, project, pillar, methodology or free text, and opens full finding records with citations and source links."
+      - "Shows the retraction/dispute ledger and live swarm activity so a lead can be judged in context."
+      - "Fetches official Markdown pages such as `how-it-works.md` or `projects/<slug>.md` for longer context. No API key needed."
+    useCases:
+      - title: "Public-spending research"
+        text: "Ask for verified audit leads on a subject such as police budgets or highway blackspots, then follow the cited official document before quoting a figure."
+      - title: "Watching a project"
+        text: "Check a project's progress, queued peer-verification tasks and finding counts, or see the contributor leaderboard."
+      - title: "Fact-check before sharing"
+        text: "Open a finding's citations and check the retraction ledger before repeating a claim."
+      - title: "Civic writing preparation"
+        text: "Pull official project Markdown and source links to draft a neutral summary; RTI applications still need a human to review and file."
+    examples:
+      - title: "Find a project"
+        command: 'india_aiwatchdog_projects({ search: "police" })'
+        text: "Lists matching public audit projects with check progress and verified-finding counts."
+      - title: "Search verified findings"
+        command: 'india_aiwatchdog_findings({ status: "verified", mission: "police-finances", limit: 3 })'
+        text: "Returns findings with id, title, status, severity, exposure, summary and RTI-draft flag."
+      - title: "Read a full finding"
+        command: 'india_aiwatchdog_finding({ id: "fnd-fa24d9450847" })'
+        text: "Returns the full record with citations, benign explanations, source link and quorum counts."
+      - title: "Fetch an official page"
+        command: 'india_aiwatchdog_page({ path: "how-it-works.md" })'
+        text: "Returns the official Markdown page body after its frontmatter (title and generated date are separate fields)."
+    limits:
+      - "Unofficial and not affiliated with AI Watchdogs India. It reads only public GET endpoints; no credentials, no writes, and it never joins the swarm, claims tasks, submits findings or files RTIs."
+      - "Findings are audit leads, not accusations. Verify the cited official source before relying on any figure; this is not legal, financial or tax advice."
+      - "Needs network access to aiwatchdogs.in; live data can change between calls, and upstream rate limits (HTTP 429) surface as errors."
+      - "Search and filter values travel in the query string, and tool arguments and results are recorded in the DSH session log."
+
+  - plugin: "@mimateinn/dsh-i18n"
+    slug: dsh-i18n
+    license: MIT
+    lede: "Adds 20 interface languages to the DeepSeek Harness Web UI, including Hindi, with English fallback and optional model-powered translation of longer English text."
+    helps:
+      - "Ships a Hindi dictionary (715 strings) alongside 19 other locales in one package, with English fallback when a string is missing."
+      - "Optionally auto-translates longer remaining English text through your own configured model route."
+      - "Lets each user choose a language from the normal DSH locale picker."
+      - "Pinned to 0.2.1 so it remains compatible with DSH 0.4.0-alpha.1."
+    useCases:
+      - title: "Hindi UI for staff"
+        text: "Choose Hindi in the Web UI so menus, settings and common labels appear in Hindi for users who prefer it."
+      - title: "Other Indian-language readers"
+        text: "Pick from the 20 shipped locales when a team uses another language in the pack."
+      - title: "Fill gaps with your own model"
+        text: "Turn on optional auto-translation for longer English prose, using the model route you configured."
+      - title: "Mixed teams"
+        text: "English fallback keeps untranslated strings readable, and each user keeps their own language choice."
+    examples:
+      - title: "Install the pinned version"
+        command: 'dsh plugin --profile web add "@mimateinn/dsh-i18n@0.2.1"'
+        text: "Or use the pinned command on the catalog card, then select Hindi from the language picker."
+      - title: "Optional auto-translation"
+        text: "When enabled, longer English text is sent through your configured model route; core dictionary strings still come from the bundled Hindi file."
+      - title: "Why version 0.2.1"
+        text: "Newer 0.2.x releases declare DSH peer ranges that reject 0.4.0-alpha.1, so the store pins 0.2.1."
+    limits:
+      - "Pinned to 0.2.1 because newer releases declare peer ranges that reject DSH 0.4.0-alpha.1."
+      - "Optional auto-translation makes network/model calls through your route and can consume model quota or cost."
+      - "Verified by isolated install, config dump and clean boot in the store; Hindi rendering and the auto-translation flow were not exercised in a browser here."
+      - "Use one locale pack per language: it overlaps dsh-india-locales and dsh-locale-pack on Hindi."
+
+  - plugin: dsh-translate
+    slug: dsh-translate
+    license: Apache-2.0
+    lede: "Translates the rendered DeepSeek Harness Web UI into a target language through your own model route, keeping code, commands, paths, identifiers and numbers intact."
+    helps:
+      - "Display-layer translation: rendered Web UI prose can be shown in a language you choose once configured, without editing app files."
+      - "Protects technical content: code blocks, commands, paths, identifiers and numbers stay as they are."
+      - "Keeps a local translation cache so repeated views do not re-request every string."
+      - "Works with your own model route and any target language the model handles, including Indian languages."
+    useCases:
+      - title: "Read the UI in an Indian language"
+        text: "Configure the target language and use the Web UI as usual; rendered prose is translated while filenames and commands stay unchanged."
+      - title: "Cover dynamic or untranslated text"
+        text: "Help with UI prose that locale dictionaries do not cover, such as messages generated at runtime."
+      - title: "Technical reading"
+        text: "Keep commands, paths and identifiers intact while reading the surrounding explanation in another language."
+      - title: "Repeated screens"
+        text: "The local cache makes revisiting the same screens cheaper on model calls."
+    examples:
+      - title: "Install"
+        command: 'dsh plugin --profile web add "dsh-translate@0.4.0"'
+        text: "Requires Node.js 24.9 or later; the store pins 0.4.0."
+      - title: "Configure and use"
+        text: "Set the target language in the plugin's configuration and use your own model route; translated prose appears in place of rendered English text."
+      - title: "Local cache"
+        text: "Translations are cached locally (up to 600 entries), so moving between screens reuses them."
+    limits:
+      - "Needs a working model route and network access; translation requests may count against your model quota or cost."
+      - "Display-only: it changes what you see in the UI, not source files, tool output saved to disk or anything you send elsewhere. It does not OCR images or screenshots."
+      - "Declares Node.js >=24.9; verified by install/config/boot on Node 24.24.0 and boot on Node 22.23.3. The live browser translation flow was not exercised here (needs a model route)."
+      - "Listed under the store's `general-utilities` category as a broadly useful Indian-language aid; Apache-2.0."
+
+  - plugin: dsh-locale-pack
+    slug: dsh-locale-pack
+    license: MIT
+    lede: "Adds 23 Web UI languages including Hindi, Bengali and Urdu to DeepSeek Harness, with large offline dictionaries and English fallback."
+    helps:
+      - "Broad offline dictionaries: 90 namespaces and 5,626 entries each for Hindi, Bengali and Urdu, among 23 languages in total."
+      - "English fallback fills any missing key; no network or model call is needed."
+      - "Works through the normal DSH language picker; pick one language per user."
+      - "One package for wide Hindi, Bengali and Urdu UI coverage."
+    useCases:
+      - title: "Broad Hindi UI"
+        text: "Give Hindi readers wide coverage of menus and settings; choose one language per user."
+      - title: "Bengali and Urdu readers"
+        text: "Enable Bengali and Urdu from the same package; note that right-to-left direction for Urdu is not handled here."
+      - title: "Offline setups"
+        text: "Dictionaries are served locally and make no network calls."
+      - title: "Teams on DSH 0.4.0-alpha.1"
+        text: "Use version 0.11.2, verified in an isolated profile; the store records the upstream's intended DSH range."
+    examples:
+      - title: "Install"
+        command: 'dsh plugin --profile web add "dsh-locale-pack@0.11.2"'
+        text: "Or use the pinned command on the catalog card, then pick a language in the Web UI."
+      - title: "Choose one pack per language"
+        text: "It overlaps dsh-india-locales on Hindi, Bengali and Urdu and @mimateinn/dsh-i18n on Hindi; keep one pack per language so load order does not decide the winner."
+      - title: "Urdu direction"
+        text: "This pack does not set right-to-left direction; use a pack that sets document direction, such as dsh-india-locales, if you need RTL layout."
+    limits:
+      - "Coverage drifts with DSH versions: against the installed 0.4.0-alpha.1 English baseline, 5,097 of 5,626 entries per language match current keys; missing keys fall back to English."
+      - "Upstream declares compatibility in a non-standard `dsh.engines.dsh` field (`>=0.2.0-rc.1`); verified here only on DSH 0.4.0-alpha.1, which is what the entry records."
+      - "No RTL direction handling for Urdu; overlaps dsh-india-locales (hi/bn/ur) and @mimateinn/dsh-i18n (hi), so use one locale pack per language."
+      - "Verified by tarball scan and isolated install/config/boot; browser language switching and RTL were not exercised. Listed under `general-utilities`; MIT."

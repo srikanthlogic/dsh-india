@@ -1,6 +1,6 @@
 /* dsh-india static catalog. No dependencies, no external requests, no tracking. */
 
-const state = { catalog: null, query: '', category: 'all', sort: 'index' }
+const state = { catalog: null, pages: {}, query: '', category: 'all', sort: 'index' }
 
 const $ = selector => document.querySelector(selector)
 
@@ -181,6 +181,10 @@ function renderCard(plugin) {
   if (homepage && homepage !== repository) {
     links.append(el('a', { href: homepage, target: '_blank', rel: 'noopener noreferrer', text: 'Homepage' }))
   }
+  const page = state.pages[plugin.name]
+  if (page && typeof page.path === 'string' && /^plugins\/[a-z0-9-]+\/$/u.test(page.path)) {
+    links.append(el('a', { href: page.path, text: 'Use cases & details →' }))
+  }
 
   const versions = el('div', { class: 'versions' })
   for (const version of plugin.versions) {
@@ -238,11 +242,33 @@ function bindControls() {
   copyIndex.addEventListener('click', () => { void copyText(state.catalog.indexUrl, copyIndex) })
 }
 
+async function loadPageManifest() {
+  const pages = {}
+  try {
+    const response = await fetch('plugin-pages.json', { cache: 'no-cache' })
+    if (!response.ok) return pages
+    const manifest = await response.json()
+    if (!manifest || typeof manifest !== 'object' || Array.isArray(manifest)) return pages
+    for (const [name, entry] of Object.entries(manifest)) {
+      if (entry && typeof entry.path === 'string' && /^plugins\/[a-z0-9-]+\/$/u.test(entry.path)) {
+        pages[name] = entry
+      }
+    }
+  } catch {
+    // Detail-page links are optional; the catalog still works without them.
+  }
+  return pages
+}
+
 async function start() {
   try {
-    const response = await fetch('catalog.json', { cache: 'no-cache' })
+    const [response, pages] = await Promise.all([
+      fetch('catalog.json', { cache: 'no-cache' }),
+      loadPageManifest(),
+    ])
     if (!response.ok) throw new Error(`HTTP ${response.status}`)
     state.catalog = await response.json()
+    state.pages = pages
   } catch (error) {
     console.error('dsh-india: could not load catalog.json', error)
     $('#count').textContent = ''

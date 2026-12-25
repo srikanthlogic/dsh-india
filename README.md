@@ -17,6 +17,8 @@ India-focused plugin index store for [DeepSeek Harness](https://github.com/deeps
 
 Catalog site (search, install commands, direct links): <https://srikanthlogic.github.io/dsh-india/>
 
+Every listed plugin also has its own page under `/plugins/<slug>/` (for example <https://srikanthlogic.github.io/dsh-india/plugins/ids/> and <https://srikanthlogic.github.io/dsh-india/plugins/aiwatchdog/>): what it does, how it helps, use cases, examples, limits, license and the pinned install command. Pages are generated at build time from curated content in `store/plugin-pages.yaml` plus catalog metadata, and catalog cards link to them.
+
 > **Deployment status:** live at <https://srikanthlogic.github.io/dsh-india/> from `main` via GitHub Actions, with the index at <https://srikanthlogic.github.io/dsh-india/index.json>. Build output is in `dist/` after `npm run build`.
 
 ### Direct install
@@ -70,11 +72,13 @@ India relevance is required; a `general-utilities` category is reserved for broa
 ```text
 store/store.yaml       store identity, Pages settings, categories, labels, sort keys
 store/plugins.yaml     curated source of truth: one entry per listed plugin
+store/plugin-pages.yaml  curated per-plugin page content: lede, how it helps, use cases, examples, limits
 store/sources.yaml     pinned upstream sources for aggregation
 store/relevance.yaml   reviewed India-relevance lexicon, watchlist, and rejects
 store/aggregation-report.json  output of the latest aggregation scan (leads only)
-tooling/               index builder, validator, static site copier
+tooling/               index builder, validator, static site builder
 tooling/aggregate.mjs  catalog/npm aggregation scanner (never edits plugins.yaml)
+tooling/build-site.mjs  copies site/, validates plugin pages, renders dist/plugins/<slug>/ + manifest
 plugins/<id>/          original DSH plugin packages (workspace members)
 site/                  static catalog template (HTML/CSS/JS, no external assets)
 dist/                  generated site + index.json + icons (gitignored build output)
@@ -91,7 +95,7 @@ Requires Node.js >= 22.19 for the store tooling and original plugins, and Git hi
 npm install
 npm test              # unit + tool-registration tests for every plugin
 npm run aggregate     # scan pinned catalog + npm, write store/aggregation-report.json (leads only)
-npm run build         # dist/index.json, dist/catalog.json, dist/icons/, dist/index.html
+npm run build         # dist/index.json, dist/catalog.json, dist/icons/, dist/index.html, dist/plugins/<slug>/
 npm run validate      # validates dist/index.json with the official validator
 npm run check         # test + build + validate
 ```
