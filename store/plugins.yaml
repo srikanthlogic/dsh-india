@@ -41,3 +41,39 @@ plugins:
       - open-source
     india_reason: "Indian rupee formatting, Indian-numbering amount words, GST invoice splits and April–March fiscal periods."
 
+  - name: dsh-india-pincode
+    origin: original
+    path: plugins/pincode
+    category: india-address
+    labels:
+      - verified
+      - original
+      - offline
+      - free
+      - open-source
+    india_reason: "Offline Indian PIN code lookup and search by state/district from a bundled India Post snapshot (GODL-India data)."
+
+  - name: dsh-india-upi
+    origin: original
+    path: plugins/upi
+    category: india-upi
+    labels:
+      - verified
+      - original
+      - offline
+      - free
+      - open-source
+    india_reason: "Builds and parses UPI payment links (upi://pay) and QR payloads locally; format only, never initiates payments or handles UPI PINs."
+
+  - name: dsh-india-translit
+    origin: original
+    path: plugins/translit
+    category: india-languages
+    labels:
+      - verified
+      - original
+      - offline
+      - free
+      - open-source
+      - indic
+    india_reason: "Offline transliteration across Indian scripts and romanization schemes, plus Indic/Urdu digit normalization."

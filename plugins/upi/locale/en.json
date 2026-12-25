@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "UPI payment links",
+    "description": "Builds and validates UPI payment links (upi://pay), including the payload used for UPI QR codes, locally and offline. It only formats and reads links: it does not initiate payments or handle UPI PINs, credentials, or account data."
+  }
+}
+

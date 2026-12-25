@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Indic transliteration",
+    "description": "Transliterates text across Indian scripts and romanization schemes (Devanagari, Bengali, Tamil, Telugu, Urdu, Ol Chiki, IAST, ITRANS and more) and normalizes Indic text: Unicode NFC plus Indic/Urdu digits to ASCII. Runs offline. It changes script, not meaning, and does not translate."
+  }
+}
+

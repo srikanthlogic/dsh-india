@@ -213,9 +213,12 @@ Ongoing: scheduled refresh, DSH release compatibility, security review, communit
 ## 12. Implementation status (2026-12-25)
 
 - **M0 done:** Git repository initialized; `store/store.yaml`, `store/plugins.yaml`, `store/sources.yaml`; official validator pinned; generated index validated; static catalog site and GitHub Pages workflow added.
-- **M2 started:** two original offline plugins built, tested and built into the index:
+- **M2 in progress:** five original offline plugins built, tested and built into the index:
   - `dsh-india-ids` — `india_id_validate`, `india_id_mask` (Aadhaar/PAN/GSTIN/IFSC/UPI VPA/PIN/mobile).
   - `dsh-india-money` — `india_format_inr`, `india_amount_in_words`, `india_gst_split`, `india_fiscal_period`.
-- **Verification so far:** 14 unit/tool-registration tests pass; generated index passes the official format-1 validator; both plugins installed in a disposable DSH profile, composed into the profile config, and the temp profile booted on localhost without errors.
-- **Pending / not yet verified:** GitHub push and Pages publication (local `gh` token is invalid; npm is not logged in); rendered catalog/card/icon checks in a browser; aggregation pipeline; `pincode`, `upi`, `translit` plugins; Indic locale pack; later-phase credentialed and sensitive plugins.
-- **Next up:** aggregator + relevance filter (M1), then the remaining offline originals (`pincode`, `upi`, `translit`) and the Indic locale pack.
+  - `dsh-india-pincode` — `india_pincode_lookup`, `india_pincode_search`, `india_pincode_areas` (bundled India Post snapshot, GODL-India data attribution included).
+  - `dsh-india-upi` — `india_upi_build_link`, `india_upi_parse_link` (format only).
+  - `dsh-india-translit` — `indic_list_schemes`, `indic_transliterate`, `indic_normalize_text` (WASM engine via MIT `@indic-transliteration/sanscript`).
+- **Verification so far:** 30 unit/tool-registration tests pass; generated index passes the official format-1 validator; `ids` and `money` were installed in a disposable DSH profile, composed into the profile config, and the temp profile booted on localhost without errors (pincode/upi/translit need their own install/boot check after this index build).
+- **Pending / not yet verified:** GitHub push and Pages publication (local `gh` token is invalid; npm is not logged in); rendered catalog/card/icon checks in a browser; aggregation pipeline; Indic locale pack; later-phase credentialed and sensitive plugins.
+- **Next up:** aggregation pipeline + relevance filter (M1), Indic locale pack (M3), then credentialed and sensitive plugins.

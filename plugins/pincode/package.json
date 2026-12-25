@@ -1,0 +1,58 @@
+{
+  "name": "dsh-india-pincode",
+  "version": "0.1.0",
+  "description": "Offline Indian PIN code lookup and search: PIN code to state/district(s), and PIN codes by state or district from a bundled India Post snapshot.",
+  "license": "MIT",
+  "author": "dsh-india contributors",
+  "type": "module",
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "lib",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md",
+    "DATA_LICENSE.md",
+    "LICENSE"
+  ],
+  "icon": "./icon.svg",
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "engines": {
+    "dsh": "^0.4.0-alpha.1",
+    "node": ">=20"
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "india",
+    "pincode",
+    "pin-code",
+    "postal-code",
+    "india-post",
+    "district",
+    "state",
+    "offline"
+  ],
+  "dependencies": {
+    "@devzoy/indian-pincode": "2.1.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/srikanthlogic/dsh-india.git",
+    "directory": "plugins/pincode"
+  },
+  "homepage": "https://github.com/srikanthlogic/dsh-india/tree/main/plugins/pincode#readme"
+}
+

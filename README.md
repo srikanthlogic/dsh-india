@@ -33,8 +33,11 @@ dsh plugin --profile web add "git+https://github.com/srikanthlogic/dsh-india.git
 |---|---|---|
 | `dsh-india-ids` | Validate and mask Aadhaar, PAN, GSTIN, IFSC, UPI VPA, PIN code, and Indian mobile numbers locally. Inputs are never stored, sent, or echoed in full. | None |
 | `dsh-india-money` | INR formatting (lakh/crore grouping), Indian-numbering amount in words, GST invoice split (CGST/SGST/IGST), April–March fiscal periods. | None |
+| `dsh-india-pincode` | PIN code → state/district(s), PIN codes by state/district, states/districts list, offline from a bundled India Post snapshot (GODL-India data). | None |
+| `dsh-india-upi` | Build and parse `upi://pay` deep links and QR payloads; format only, no payment initiation or PIN handling. | None |
+| `dsh-india-translit` | Transliterate across Indian scripts and romanization schemes (WASM engine), and normalize Indic/Urdu digits to ASCII. | None |
 
-More original plugins and verified aggregation follow the [PLAN.md](PLAN.md) roadmap.
+More original plugins (Indic locale pack, etc.), verified aggregation, credentialed connectors, and sensitive tools follow the [PLAN.md](PLAN.md) roadmap.
 
 ## Trust and listing policy
 
@@ -89,4 +92,3 @@ Open an issue or pull request with an India-relevant plugin (yours or one you ha
 ## License
 
 [MIT](LICENSE). Bundled third-party data and libraries retain their own licenses and attribution (see each plugin's README).
-
