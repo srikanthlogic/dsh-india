@@ -17,7 +17,7 @@ India-focused plugin index store for [DeepSeek Harness](https://github.com/deeps
 
 Catalog site (search, install commands, direct links): <https://srikanthlogic.github.io/dsh-india/>
 
-> **Deployment status:** the repository has to be pushed to GitHub with Pages set to **GitHub Actions** before the URLs above go live. Build output is in `dist/` after `npm run build`.
+> **Deployment status:** live at <https://srikanthlogic.github.io/dsh-india/> from `main` via GitHub Actions, with the index at <https://srikanthlogic.github.io/dsh-india/index.json>. Build output is in `dist/` after `npm run build`.
 
 ### Direct install
 
@@ -99,8 +99,9 @@ Before building the index, commit changes to `plugins/`: original versions are p
 ## Deployment (GitHub Pages)
 
 - Repository, branch, and Pages URL are configured in `store/store.yaml`.
-- In the repository's **Settings → Pages**, set **Source** to **GitHub Actions**.
+- GitHub Pages uses **Source: GitHub Actions** (`build_type=workflow`).
 - Pushing to `main` runs `.github/workflows/pages.yml`: install, test, build, validate, upload `dist/` as the Pages artifact, deploy.
+- Initial publication verified 2026-12-25: the workflow run succeeded; the live site, `index.json`, `catalog.json` and icons returned HTTP 200; the live index was accepted by the official format-1 validator; and the published commit-pinned git spec for `dsh-india-locales` installed in a fresh profile and booted with a clean log.
 - The workflow also supports manual dispatch; the weekly schedule rebuilds the index and site from the curated list. Aggregation is a manual review step (`npm run aggregate`) rather than an automatic publisher, because every candidate needs human verification.
 
 ## Contributing and security
