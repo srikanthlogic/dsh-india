@@ -77,6 +77,10 @@ export const LANGUAGES = [
   { id: 'gu', label: 'ગુજરાતી', rtl: false },
   { id: 'kn', label: 'ಕನ್ನಡ', rtl: false },
   { id: 'ml', label: 'മലയാളം', rtl: false },
+  { id: 'doi', label: 'डोगरी', rtl: false },
+  { id: 'kok', label: 'कोंकणी', rtl: false },
+  { id: 'mai', label: 'मैथिली', rtl: false },
+  { id: 'ne', label: 'नेपाली', rtl: false },
 ]
 
 const NAMESPACE = /^[A-Za-z0-9][A-Za-z0-9._-]*$/u

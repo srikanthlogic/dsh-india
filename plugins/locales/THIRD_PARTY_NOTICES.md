@@ -1,6 +1,6 @@
 # Third-party notices
 
-This package includes the following third-party material. The dsh-india project's own code, documentation, build scripts, Tamil, Telugu, Marathi, Gujarati, Kannada and Malayalam translations, and RTL handling are licensed under the repository's MIT license (`LICENSE`).
+This package includes the following third-party material. The dsh-india project's own code, documentation, build scripts, Tamil, Telugu, Marathi, Gujarati, Kannada, Malayalam, Dogri, Konkani, Maithili and Nepali translations, and RTL handling are licensed under the repository's MIT license (`LICENSE`).
 
 ## dsh-locale-pack 0.11.2
 

@@ -1,0 +1,11 @@
+{
+  "waiting": "मंजूरीची वाट पळयता",
+  "detail.aria": "मंजुरीची तपशील",
+  "escalation": "साधन {toolName} खास अधिकाराची अंमलबजावणी मागता",
+  "reject": "नकार दात",
+  "rejectCountdown": "नकार दात ({seconds}s)",
+  "allow": "परवानगी दात",
+  "allowOnce": "एकच फावट परवानगी दात",
+  "rememberChoice": "माझी निवड लक्षांत दवरात",
+  "rememberChoiceForApp": "ह्या अॅप खातीर माझी निवड लक्षांत दवरात"
+}

@@ -1,0 +1,11 @@
+{
+  "waiting": "मंजूरीक प्रतीक्षा अछि",
+  "detail.aria": "मंजूरीक विवरण",
+  "escalation": "टूल {toolName} विशेषाधिकारक कार्यान्वयनक अनुरोध करैत अछि",
+  "reject": "अस्वीकार करू",
+  "rejectCountdown": "अस्वीकार करू ({seconds}s)",
+  "allow": "अनुमति दिअ",
+  "allowOnce": "एक बेर अनुमति दिअ",
+  "rememberChoice": "अपन पसन्द सँभारू",
+  "rememberChoiceForApp": "एहि ऐपक लेल अपन पसन्द सँभारू"
+}

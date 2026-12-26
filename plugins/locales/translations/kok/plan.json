@@ -1,0 +1,18 @@
+{
+  "chip.label": "योजना",
+  "preview.title": "योजना",
+  "preview.document": "योजना · Markdown",
+  "preview.action": "उगडात",
+  "preview.open": "सायडबारांत योजना उगडात",
+  "preview.full": "पूर्ण योजना पळयात",
+  "preview.openNamed": "योजना उगडात: {title}",
+  "preview.loading": "योजना लोड जाता…",
+  "preview.failed": "योजना लोड करूंक शकलें ना",
+  "preview.invalidAddress": "योजनेचो अवैध पत्तो",
+  "preview.notFound": "ही योजना सोदूंक मेळूंक ना",
+  "preview.unavailable": "योजना पूर्वावलोकन उपलब्ध ना",
+  "preview.expired": "हें तात्पुरतें योजना पूर्वावलोकन कालबाह्य जालें. प्रलंबित समीक्षा कार्डांतल्यान तें परत उगडात.",
+  "chip.on.aria": "योजना मोड चालू आसा, बंद करूंक दाबात",
+  "chip.on.title": "योजना मोड चालू आसा — बंद करूंक क्लिक करात (/plan off)",
+  "chip.exitFailed": "योजना मोडांतल्यान भायर सरूंक शकलें ना"
+}

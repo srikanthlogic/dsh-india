@@ -1,0 +1,11 @@
+{
+  "waiting": "मंजूरी दी उडीक च",
+  "detail.aria": "मंजूरी दी जाणकारी",
+  "escalation": "टूल {toolName} खास अधिकार वाली कार्रवाई दी मंग करदा ऐ",
+  "reject": "नकार दो",
+  "rejectCountdown": "नकार दो ({seconds}s)",
+  "allow": "मंजूरी दो",
+  "allowOnce": "इक बारी मंजूरी दो",
+  "rememberChoice": "मेरी चोण याद रक्खो",
+  "rememberChoiceForApp": "ऐप्प दे लेई मेरी चोण याद रक्खो"
+}

@@ -1,0 +1,18 @@
+{
+  "chip.label": "योजना",
+  "preview.title": "योजना",
+  "preview.document": "योजना · Markdown",
+  "preview.action": "खोल्नुहोस्",
+  "preview.open": "साइडबारमा योजना खोल्नुहोस्",
+  "preview.full": "पूरा योजना हेर्नुहोस्",
+  "preview.openNamed": "योजना खोल्नुहोस्: {title}",
+  "preview.loading": "योजना लोड हुँदैछ…",
+  "preview.failed": "योजना लोड गर्न असफल भयो",
+  "preview.invalidAddress": "अवैध योजना ठेगाना",
+  "preview.notFound": "यो योजना भेटिएन",
+  "preview.unavailable": "योजना पूर्वावलोकन उपलब्ध छैन",
+  "preview.expired": "यो अस्थायी योजना पूर्वावलोकनको म्याद सकियो। बाँकी समीक्षा कार्डबाट यसलाई फेरि खोल्नुहोस्।",
+  "chip.on.aria": "योजना मोड सक्रिय छ, बन्द गर्न थिच्नुहोस्",
+  "chip.on.title": "योजना मोड सक्रिय छ — बन्द गर्न क्लिक गर्नुहोस् (/plan off)",
+  "chip.exitFailed": "योजना मोडबाट बाहिर निस्कन असफल भयो"
+}

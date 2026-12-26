@@ -1,0 +1,14 @@
+{
+  "phase.active": "चालू लक्ष्य",
+  "phase.active.disarmed": "निष्क्रिय लक्ष्य",
+  "phase.paused": "रुक्के दा लक्ष्य",
+  "phase.blocked": "अटक्ये दा लक्ष्य",
+  "objective.aria": "लक्ष्य उद्देश्य",
+  "commandInput.aria": "कमांड इनपुट",
+  "action.save": "लक्ष्य सांभाळो",
+  "action.cancel": "बदल रद्द करो",
+  "action.pause": "लक्ष्य रोको",
+  "action.resume": "लक्ष्य फिर शुरू करो",
+  "action.edit": "लक्ष्य बदलो",
+  "action.clear": "लक्ष्य साफ करो"
+}

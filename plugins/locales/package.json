@@ -1,7 +1,7 @@
 {
   "name": "dsh-india-locales",
-  "version": "0.1.3",
-  "description": "Adds Indic languages to the DeepSeek Harness Web UI language picker with bundled, offline UI dictionaries and on-demand OFL script webfonts: broad Hindi, Bengali and Urdu packs (adapted from MIT dsh-locale-pack), initial core Tamil, Telugu, Marathi, Gujarati, Kannada and Malayalam translations, English fallback, and RTL direction handling for Urdu.",
+  "version": "0.1.4",
+  "description": "Adds Indic languages to the DeepSeek Harness Web UI language picker with bundled, offline UI dictionaries and on-demand OFL script webfonts: broad Hindi, Bengali and Urdu packs (adapted from MIT dsh-locale-pack), initial core Tamil, Telugu, Marathi, Gujarati, Kannada, Malayalam, Dogri, Konkani, Maithili and Nepali translations, English fallback, and RTL direction handling for Urdu.",
   "license": "MIT",
   "author": "dsh-india contributors",
   "type": "module",
@@ -69,7 +69,11 @@
     "gujarati",
     "kannada",
     "malayalam",
-    "scheduled-languages"
+    "scheduled-languages",
+    "dogri",
+    "konkani",
+    "maithili",
+    "nepali"
   ],
   "repository": {
     "type": "git",
